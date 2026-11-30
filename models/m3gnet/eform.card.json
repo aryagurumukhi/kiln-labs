@@ -1,0 +1,32 @@
+{
+  "name": "MatGL M3GNet-Eform-MP-2019.4.1",
+  "version": "M3GNet-Eform-MP-2019.4.1",
+  "target": "formation_energy_per_atom",
+  "calibrated_at": "2026-11-30T03:45:57+00:00",
+  "dataset": {
+    "source": "Random sample of current MP (nsites \u2264 60)",
+    "reference_manifest": "3b85d697e4434240710371b268847845538cbe371c3925ec0eab43bfb68d098f",
+    "seed": 11
+  },
+  "metrics": {
+    "n": 600,
+    "mae": 0.0747,
+    "median_abs_error": 0.0368,
+    "rmse": 0.1634,
+    "abs_residual_quantiles": {
+      "0.5": 0.0322,
+      "0.68": 0.0683,
+      "0.8": 0.1097,
+      "0.9": 0.1677,
+      "0.95": 0.2304
+    },
+    "test_coverage": {
+      "0.5": 0.4333,
+      "0.68": 0.6267,
+      "0.8": 0.8267,
+      "0.9": 0.8833,
+      "0.95": 0.94
+    }
+  },
+  "limitations": "Many sampled materials were in M3GNet's 2019 training data, so errors on genuinely new chemistries are likely larger. Residuals include MP2020-vs-2019 correction-scheme differences. Intervals are constant-width (not input-adaptive)."
+}

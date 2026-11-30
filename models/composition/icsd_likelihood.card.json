@@ -1,0 +1,108 @@
+{
+  "name": "Kiln composition model \u00b7 icsd_likelihood",
+  "version": "kiln-comp-1.0",
+  "target": "icsd_likelihood",
+  "unit": "",
+  "task": "classification",
+  "trained_at": "2026-11-30T03:47:15+00:00",
+  "dataset": {
+    "source": "Materials Project summary endpoint (deprecated=False)",
+    "retrieved_at": "2026-11-30T03:41:04+00:00",
+    "records": 154377,
+    "sha256": "3b85d697e4434240710371b268847845538cbe371c3925ec0eab43bfb68d098f",
+    "fields": [
+      "material_id",
+      "formula_pretty",
+      "composition_reduced",
+      "nsites",
+      "symmetry",
+      "band_gap",
+      "energy_above_hull",
+      "formation_energy_per_atom",
+      "is_stable",
+      "theoretical",
+      "is_metal",
+      "density"
+    ],
+    "seconds": 534.5
+  },
+  "target_definition": "Whether any MP polymorph of the composition is matched to an ICSD (experimentally reported) structure.",
+  "split": "70/15/15 train/calibration/test, grouped by chemical system (GroupShuffleSplit)",
+  "model": "Subbagged ensemble of 4 HistGradientBoosting classifiers (80% subsamples)",
+  "features": "89 Magpie-style composition descriptors (Ward et al. 2016)",
+  "uncertainty": "Isotonic-calibrated ensemble probability (calibration split); ensemble spread reported",
+  "metrics": {
+    "n_train": 73391,
+    "n_calibration": 15640,
+    "n_test": 15702,
+    "train_seconds": 36.4,
+    "roc_auc": 0.9093,
+    "pr_auc": 0.8567,
+    "brier": 0.1194,
+    "positive_rate_test": 0.413,
+    "reliability": [
+      {
+        "bin": "0.0-0.1",
+        "mean_pred": 0.023,
+        "observed": 0.021,
+        "n": 4998
+      },
+      {
+        "bin": "0.1-0.2",
+        "mean_pred": 0.146,
+        "observed": 0.134,
+        "n": 1347
+      },
+      {
+        "bin": "0.2-0.3",
+        "mean_pred": 0.25,
+        "observed": 0.249,
+        "n": 859
+      },
+      {
+        "bin": "0.3-0.4",
+        "mean_pred": 0.351,
+        "observed": 0.331,
+        "n": 768
+      },
+      {
+        "bin": "0.4-0.5",
+        "mean_pred": 0.45,
+        "observed": 0.456,
+        "n": 850
+      },
+      {
+        "bin": "0.5-0.6",
+        "mean_pred": 0.55,
+        "observed": 0.553,
+        "n": 885
+      },
+      {
+        "bin": "0.6-0.7",
+        "mean_pred": 0.652,
+        "observed": 0.631,
+        "n": 1029
+      },
+      {
+        "bin": "0.7-0.8",
+        "mean_pred": 0.753,
+        "observed": 0.75,
+        "n": 1331
+      },
+      {
+        "bin": "0.8-0.9",
+        "mean_pred": 0.856,
+        "observed": 0.853,
+        "n": 2302
+      },
+      {
+        "bin": "0.9-1.0",
+        "mean_pred": 0.927,
+        "observed": 0.934,
+        "n": 1333
+      }
+    ]
+  },
+  "limitations": "Positive-unlabelled problem: absence of an ICSD match does not mean a compound cannot be made, and MP's coverage of ICSD is biased toward well-studied chemistries. Treat as indirect evidence only. Known failure mode: well-characterised compounds in chemical systems crowded with hypothetical MP entries can receive low scores (e.g. LiCoO2 0.06, Fe2O3 0.21, Fe3O4 0.27 despite ICSD matches), because the model learns the theoretical-entry density of a region. Direct ICSD evidence always supersedes this score.",
+  "seed": 7
+}

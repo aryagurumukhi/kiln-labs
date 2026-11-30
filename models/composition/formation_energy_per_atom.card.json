@@ -1,0 +1,61 @@
+{
+  "name": "Kiln composition model \u00b7 formation_energy_per_atom",
+  "version": "kiln-comp-1.0",
+  "target": "formation_energy_per_atom",
+  "unit": "eV/atom",
+  "task": "regression",
+  "trained_at": "2026-11-30T03:45:51+00:00",
+  "dataset": {
+    "source": "Materials Project summary endpoint (deprecated=False)",
+    "retrieved_at": "2026-11-30T03:41:04+00:00",
+    "records": 154377,
+    "sha256": "3b85d697e4434240710371b268847845538cbe371c3925ec0eab43bfb68d098f",
+    "fields": [
+      "material_id",
+      "formula_pretty",
+      "composition_reduced",
+      "nsites",
+      "symmetry",
+      "band_gap",
+      "energy_above_hull",
+      "formation_energy_per_atom",
+      "is_stable",
+      "theoretical",
+      "is_metal",
+      "density"
+    ],
+    "seconds": 534.5
+  },
+  "target_definition": "MP2020-corrected formation energy of the lowest-energy MP polymorph of the composition.",
+  "split": "70/15/15 train/calibration/test, grouped by chemical system (GroupShuffleSplit)",
+  "model": "Subbagged ensemble of 4 HistGradientBoosting regressors (80% subsamples)",
+  "features": "89 Magpie-style composition descriptors (Ward et al. 2016)",
+  "uncertainty": "Normalised split-conformal intervals using ensemble spread",
+  "metrics": {
+    "n_train": 73391,
+    "n_calibration": 15640,
+    "n_test": 15702,
+    "train_seconds": 42.6,
+    "mae": 0.1549,
+    "rmse": 0.297,
+    "r2": 0.9382,
+    "baseline_mae": 1.0067,
+    "conformal_coverage": {
+      "0.5": 0.5094,
+      "0.68": 0.6884,
+      "0.8": 0.8066,
+      "0.9": 0.9032,
+      "0.95": 0.9504
+    },
+    "median_interval_width": {
+      "0.5": 0.1742,
+      "0.68": 0.2724,
+      "0.8": 0.3708,
+      "0.9": 0.5267,
+      "0.95": 0.7138
+    },
+    "spread_error_spearman": 0.3667
+  },
+  "limitations": "Ignores structure: cannot distinguish polymorphs. Inherits DFT/MP2020 correction errors.",
+  "seed": 7
+}

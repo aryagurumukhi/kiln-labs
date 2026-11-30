@@ -1,0 +1,61 @@
+{
+  "name": "Kiln composition model \u00b7 energy_above_hull",
+  "version": "kiln-comp-1.0",
+  "target": "energy_above_hull",
+  "unit": "eV/atom",
+  "task": "regression",
+  "trained_at": "2026-11-30T03:46:04+00:00",
+  "dataset": {
+    "source": "Materials Project summary endpoint (deprecated=False)",
+    "retrieved_at": "2026-11-30T03:41:04+00:00",
+    "records": 154377,
+    "sha256": "3b85d697e4434240710371b268847845538cbe371c3925ec0eab43bfb68d098f",
+    "fields": [
+      "material_id",
+      "formula_pretty",
+      "composition_reduced",
+      "nsites",
+      "symmetry",
+      "band_gap",
+      "energy_above_hull",
+      "formation_energy_per_atom",
+      "is_stable",
+      "theoretical",
+      "is_metal",
+      "density"
+    ],
+    "seconds": 534.5
+  },
+  "target_definition": "Energy above the MP convex hull of the lowest-energy polymorph (0 = a stable polymorph exists).",
+  "split": "70/15/15 train/calibration/test, grouped by chemical system (GroupShuffleSplit)",
+  "model": "Subbagged ensemble of 4 HistGradientBoosting regressors (80% subsamples)",
+  "features": "89 Magpie-style composition descriptors (Ward et al. 2016)",
+  "uncertainty": "Normalised split-conformal intervals using ensemble spread",
+  "metrics": {
+    "n_train": 73391,
+    "n_calibration": 15640,
+    "n_test": 15702,
+    "train_seconds": 12.6,
+    "mae": 0.1191,
+    "rmse": 0.2761,
+    "r2": 0.559,
+    "baseline_mae": 0.1917,
+    "conformal_coverage": {
+      "0.5": 0.5148,
+      "0.68": 0.6887,
+      "0.8": 0.7972,
+      "0.9": 0.8929,
+      "0.95": 0.9482
+    },
+    "median_interval_width": {
+      "0.5": 0.0958,
+      "0.68": 0.1317,
+      "0.8": 0.1627,
+      "0.9": 0.2075,
+      "0.95": 0.2723
+    },
+    "spread_error_spearman": 0.4691
+  },
+  "limitations": "Ground-state hull distance only; a specific metastable polymorph can be far higher. Errors are large relative to typical 0\u20130.1 eV/atom thresholds; use as a coarse filter.",
+  "seed": 7
+}
