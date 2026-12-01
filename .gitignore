@@ -1,0 +1,13 @@
+.streamlit/secrets.toml
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+data/
+*.db
+.kiln_cache/
+.env
+# Trained model binaries are reproducible from scripts; model cards (*.card.json) are committed.
+models/**/*.joblib
+legacy/**/__pycache__/
