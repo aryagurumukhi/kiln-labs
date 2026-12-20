@@ -1,6 +1,6 @@
 """Compose the Kiln Labs walkthrough video (no narration).
 
-    .venv/bin/python scripts/demo/compose.py REC_DIR OUT.mp4
+    .venv/bin/python scripts/demo/compose.py REC_DIR OUT.mp4 CLIENT_FRAMES_DIR
 
 REC_DIR is the output of record.py (frames + cursor tracks per scene).  The
 video alternates short brand title cards (Kiln Labs pitch-deck style: green to
@@ -39,6 +39,9 @@ def serif(size: int) -> ImageFont.FreeTypeFont:
 
 SANS_B = lambda s: ImageFont.truetype(HN, s, index=1)
 SANS_BI = lambda s: ImageFont.truetype(HN, s, index=3)
+SANS_L = lambda s: ImageFont.truetype(HN, s, index=7)
+SANS_M = lambda s: ImageFont.truetype(HN, s, index=10)
+SANS_R = lambda s: ImageFont.truetype(HN, s, index=0)
 
 # Title cards: (serif line, [(text, italic?) ...] for the bold line)
 CARDS = {
@@ -51,7 +54,7 @@ CARDS = {
     "report": ("And hand over", [("the report.", False)]),
     "end": ("Describe your needs", [("we ", False), ("build", True), (" the material", False)]),
 }
-SEQUENCE = [("card", "intro", 2.0), ("card", "problem", 2.6), ("rec", "01_describe"), ("card", "search", 2.0), ("rec", "02_search"),
+SEQUENCE = [("card", "intro", 2.0), ("card", "problem", 2.4), ("client", "client", 6.0), ("rec", "01_describe"), ("card", "search", 2.0), ("rec", "02_search"),
             ("card", "rank", 2.2), ("rec", "03_rank"), ("card", "atom", 2.0), ("rec", "04_atom"), ("card", "plan", 2.2), ("rec", "05_plan"),
             ("card", "report", 2.0), ("rec", "06_report"), ("card", "end", 3.4)]
 
@@ -89,9 +92,9 @@ def card_image(key: str, p: float) -> Image.Image:
         layer.paste(wm, ((W - wm.width) // 2, int((H - wm.height) // 2 + rise)), wm)
     else:
         top, parts = CARDS[key]
-        fs, fb = serif(104), SANS_B(104)
-        tw = d.textlength(top, font=fs)
-        d.text(((W - tw) / 2, H / 2 - 150 + rise), top, font=fs, fill=INK)
+        fs, fb = SANS_L(104), SANS_B(104)
+        tw = tracked_len(top, fs, -3)
+        tracked(d, (W - tw) / 2, H / 2 - 140 + rise, top, fs, -3, INK)
         segs = [(t, SANS_BI(104) if it else fb) for t, it in parts]
         total = sum(tracked_len(t, f, -4) for t, f in segs)
         x = (W - total) / 2
@@ -167,7 +170,7 @@ def load_track(rec: Path, scene: str):
 
 
 def zoom_target(t, clicks):
-    """Push in around clicks (and the typing that follows the first), ease out between them."""
+    """Push in around clicks, ease out between them."""
     z = 1.0
     for c in clicks:
         if c - .6 <= t <= c + 1.9:
@@ -210,13 +213,91 @@ def render_scene(rec: Path, scene: str, writer, prev_last):
     return last, total
 
 
+BRIEF = "We need a stable, low-cost catalyst for alkaline water electrolysis."
+CLIENT_DIR: Path | None = None
+
+
+@lru_cache(maxsize=1)
+def client_stage() -> Image.Image:
+    im = Image.new("RGB", (W, H), (255, 255, 255))
+    glow = Image.new("L", (W, H), 0); ImageDraw.Draw(glow).ellipse([-300, H - 300, W + 300, H + 520], fill=255)
+    im.paste(Image.new("RGB", (W, H), (230, 240, 226)), (0, 0), glow.filter(ImageFilter.GaussianBlur(150)))
+    return im
+
+
+@lru_cache(maxsize=128)
+def plant(path: str) -> Image.Image:
+    im = Image.open(path).convert("RGBA"); return im.resize((int(W * .84), int(H * .84)), Image.LANCZOS)
+
+
+def client_frame(t: float, dur: float, frames: list[Path]) -> Image.Image:
+    im = client_stage().copy()
+    f = frames[min(len(frames) - 1, int(t / dur * len(frames)))]
+    p = plant(str(f)); im.paste(p, (-40, int(H * .1)), p)
+    # message card
+    a = ease((t - .5) / .5)
+    if a > 0:
+        x, y, w = 1230, 360 + int((1 - a) * 18), 590
+        card = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(card)
+        sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle([x, y + 16, x + w, y + 296], 22, fill=(20, 45, 28, 50))
+        card = Image.alpha_composite(card, sh.filter(ImageFilter.GaussianBlur(26))); d = ImageDraw.Draw(card)
+        d.rounded_rectangle([x, y, x + w, y + 280], 22, fill=(255, 255, 255, 255), outline=(228, 233, 229, 255), width=2)
+        d.ellipse([x + 32, y + 30, x + 76, y + 74], fill=(47, 125, 85, 255))
+        d.text((x + 41, y + 38), "H", font=SANS_B(26), fill=(255, 255, 255, 255))
+        d.text((x + 92, y + 30), "Hydrogen producer", font=SANS_M(24), fill=(17, 17, 17, 255))
+        d.text((x + 92, y + 58), "New brief", font=SANS_R(19), fill=(120, 126, 122, 255))
+        shown = BRIEF[: max(0, int((t - 1.0) * 34))]
+        lines, cur = [], ""
+        for word in shown.split(" "):
+            test = (cur + " " + word).strip()
+            if d.textlength(test, font=SANS_R(34)) > w - 64:
+                lines.append(cur); cur = word
+            else:
+                cur = test
+        lines.append(cur)
+        for k, line in enumerate(lines):
+            d.text((x + 32, y + 104 + k * 44), line, font=SANS_R(34), fill=(17, 17, 17, 255))
+        if 1.0 <= t and len(shown) < len(BRIEF) and int(t * 2) % 2 == 0:
+            lx = x + 32 + d.textlength(lines[-1], font=SANS_R(34)) + 4; ly = y + 104 + (len(lines) - 1) * 44
+            d.rectangle([lx, ly + 4, lx + 3, ly + 38], fill=(47, 125, 85, 255))
+        card.putalpha(card.split()[3].point(lambda v: int(v * a)))
+        im.paste(card, (0, 0), card)
+    return im
+
+
+def timeline(rec: Path):
+    """Durations of every segment and the global times of all cursor clicks."""
+    t, clicks, items = 0.0, [], []
+    for it in SEQUENCE:
+        if it[0] == "rec":
+            _, dur, cl = load_track(rec, it[1]); clicks += [t + c for c in cl]
+        else:
+            dur = it[2]
+        items.append((it, dur)); t += dur
+    return items, t, clicks
+
+
 def main(rec: Path, out: Path) -> None:
-    writer = imageio_ffmpeg.write_frames(str(out), (W, H), fps=FPS, codec="libx264", pix_fmt_out="yuv420p", quality=None,
-                                         output_params=["-crf", "18", "-preset", "medium", "-movflags", "+faststart"], macro_block_size=8)
+    from music import write_score
+
+    items, total_len, clicks = timeline(rec)
+    wav = out.with_suffix(".music.wav")
+    write_score(total_len + .2, clicks, str(wav))
+    client_frames = sorted(Path(sys.argv[3]).glob("*.png")) if len(sys.argv) > 3 else []
+    writer = imageio_ffmpeg.write_frames(str(out), (W, H), fps=FPS, codec="libx264", pix_fmt_out="yuv420p", quality=None, audio_path=str(wav), audio_codec="aac",
+                                         output_params=["-crf", "18", "-preset", "medium", "-movflags", "+faststart", "-b:a", "160k", "-shortest"], macro_block_size=8)
     writer.send(None)
     prev, total = None, 0.0
     for item in SEQUENCE:
-        if item[0] == "card":
+        if item[0] == "client":
+            _, key, dur = item; n = int(dur * FPS)
+            for f in range(n):
+                im = client_frame(f / FPS, dur, client_frames)
+                if prev is not None and f < 10:
+                    im = Image.blend(prev, im, ease(f / 10))
+                writer.send(np.asarray(im).tobytes())
+            prev = im; total += dur
+        elif item[0] == "card":
             _, key, dur = item; n = int(dur * FPS)
             for f in range(n):
                 im = card_image(key, f / n * dur / 1.0)

@@ -82,8 +82,7 @@ with right.container(border=True):
         st.caption("All stated requirements map onto available criteria.")
 
 # ---------------------------------------------------------------- spec editor
-st.subheader("Screening workflow", anchor=False)
-with st.container(border=True):
+with st.expander("Adjust the screen", icon=":material/tune:", expanded=False):
     c1, c2, c3 = st.columns([2, 2, 1])
     app_ids = list(PROFILES)
     new_app = c1.selectbox("Application profile", app_ids, index=app_ids.index(spec.application), format_func=lambda i: f"{PROFILES[i].domain} · {PROFILES[i].name}")
@@ -160,8 +159,7 @@ with st.container(border=True):
         relax_n = s2.number_input("Relax uploaded structures with CHGNet (max)", 0, 200, int(spec.relax_uploads), help="~1–5 s per structure on CPU.")
 
 # ---------------------------------------------------------------- uploads
-with st.container(border=True):
-    st.markdown("##### :material/upload_file: Your candidates (optional)")
+with st.expander("Add your own candidates", icon=":material/upload_file:", expanded=False):
     st.caption("Upload generated candidates as CIF, POSCAR, extended XYZ, ZIP archives, or a CSV with a `formula` column. They get ML-predicted properties (labelled as predictions) and are screened alongside database records.")
     files = st.file_uploader("Candidate files", type=["cif", "vasp", "poscar", "xyz", "extxyz", "zip", "csv"], accept_multiple_files=True, label_visibility="collapsed")
     uploads = None

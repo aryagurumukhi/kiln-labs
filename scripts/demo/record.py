@@ -104,76 +104,65 @@ def main(out: Path) -> None:
         r = Rec(page, out)
         page.goto(f"{URL}/"); settle(page, 2500)
 
-        # 1 · describe the problem
-        r.start("01_describe"); r.hold(.8)
-        box = page.locator("textarea").first
-        r.click(box, dx=-420)
-        for k in range(0, len(OBJECTIVE), 6):
-            box.press_sequentially(OBJECTIVE[k:k + 6], delay=5); r.snap()
-        r.hold(.6)
-        r.click(page.get_by_role("button", name="Interpret request")); settle(page, 900); r.hold(1.4)
-        r.move(1000, 640); r.scroll(560, 12); r.hold(1.2)
-        r.scroll(600, 12); r.move(760, 560); r.hold(1.4)
+        # 1 · the brief goes in
+        r.start("01_describe"); r.hold(.5)
+        r.click(seg(page, "Alkaline OER")); settle(page, 700); r.hold(.5)
+        r.click(page.get_by_role("button", name="Interpret request")); settle(page, 900); r.hold(1.0)
+        r.move(1000, 620); r.scroll(360, 10); r.hold(1.0)
 
         # 2 · search and test real materials
         r.start("02_search")
         run = page.get_by_role("button", name="Run screening")
-        run.scroll_into_view_if_needed(); page.wait_for_timeout(300); r.hold(.4)
+        run.scroll_into_view_if_needed(); page.wait_for_timeout(300)
         r.click(run)
         t0 = time.time()
         while time.time() - t0 < 240 and not page.get_by_text("Open full analysis").count():
-            r.snap(2); page.wait_for_timeout(500)
+            r.snap(2); page.wait_for_timeout(600)
         settle(page, 1200)
         page.get_by_text("Open full analysis").scroll_into_view_if_needed(); page.mouse.wheel(0, -360); page.wait_for_timeout(500)
-        r.move(1050, 420); r.hold(2.0)
+        r.move(1050, 420); r.hold(1.3)
 
         # 3 · ranked and explained
         r.start("03_rank")
-        r.click(page.get_by_text("Open full analysis")); settle(page, 2200); r.hold(1.0)
+        r.click(page.get_by_text("Open full analysis")); settle(page, 2200); r.hold(.7)
         grid = page.locator("[data-testid='stDataFrame']").first.bounding_box()
-        r.click_at(grid["x"] + 18, grid["y"] + 52); settle(page, 1200); r.hold(.6)
-        r.move(grid["x"] + 420, grid["y"] + 300); r.scroll(640, 12); r.hold(1.6)
-        r.scroll(-640, 6)
-        r.click(seg(page, "Trade-offs")); settle(page, 1500); r.move(980, 520); r.hold(1.6)
-        r.click(seg(page, "Uncertainty")); settle(page, 1500); r.move(1120, 470); r.hold(1.6)
+        r.click_at(grid["x"] + 18, grid["y"] + 52); settle(page, 1200); r.hold(.4)
+        r.move(grid["x"] + 420, grid["y"] + 300); r.scroll(560, 10); r.hold(1.1)
+        r.scroll(-560, 6)
+        r.click(seg(page, "Trade-offs")); settle(page, 1500); r.move(980, 520); r.hold(1.3)
 
         # 4 · down to the atom
         r.start("04_atom")
         r.click(seg(page, "Ranking")); settle(page, 1200)
         grid = page.locator("[data-testid='stDataFrame']").first.bounding_box()
         r.click_at(grid["x"] + 18, grid["y"] + 52); settle(page, 1200)
-        r.click(page.get_by_role("button", name="Open profile")); settle(page, 3500); r.hold(.8)
-        r.move(1395, 260)  # keep the wheel off the 3D viewer
-        r.scroll(420, 8); page.wait_for_timeout(1500); r.hold(.4)
+        r.click(page.get_by_role("button", name="Open profile")); settle(page, 3000)
+        r.click(seg(page, "2×2×1")); settle(page, 3500); r.hold(.5)
         fr = page.locator("iframe").first.bounding_box()
         if fr:
-            cx, cy = fr["x"] + fr["width"] / 2, fr["y"] + fr["height"] / 2
-            r.move(cx - 140, cy + 10)
+            cx, cy = fr["x"] + fr["width"] / 2, fr["y"] + min(fr["height"] / 2, 300)
+            r.move(cx - 160, cy)
             page.mouse.down()
-            for k in range(30):
-                r.x, r.y = cx - 140 + k * 9, cy + 10 + math.sin(k / 5) * 18
+            for k in range(34):
+                r.x, r.y = cx - 160 + k * 9.5, cy + math.sin(k / 6) * 22
                 page.mouse.move(r.x, r.y); page.wait_for_timeout(35); r.snap()
-            page.mouse.up(); r.hold(.8)
-        r.move(1395, 300)  # leave the viewer before scrolling, or the wheel zooms the crystal
-        r.scroll(-500, 6)
-        r.click(seg(page, "Properties")); settle(page, 1300); r.move(980, 600); r.hold(1.6)
+            page.mouse.up(); r.hold(1.0)
 
         # 5 · plan the experiments
         r.start("05_plan")
-        r.click(nav(page, "Intelligence")); settle(page, 2500); r.hold(.8)
-        r.move(900, 520); r.scroll(500, 10); r.hold(1.0); r.scroll(-500, 6)
+        r.click(nav(page, "Intelligence")); settle(page, 2500); r.hold(.5)
         r.click(seg(page, "Next experiments")); settle(page, 1200); r.hold(.4)
         r.click(page.get_by_role("button", name="Plan batch")); settle(page, 2500)
-        r.move(1100, 640); r.hold(2.2)
+        r.move(1100, 640); r.hold(1.6)
 
         # 6 · hand over the report
         r.start("06_report")
         r.click(nav(page, "Research assistant")); settle(page, 2500); r.hold(.4)
         r.click(page.get_by_text("Why is", exact=False).first); settle(page, 3000); r.hold(.6)
-        r.move(980, 620); r.scroll(520, 10); r.hold(1.0)
+        r.move(980, 620); r.scroll(420, 8); r.hold(.8)
         r.click(nav(page, "Analyze")); settle(page, 2500)
         r.click(seg(page, "Export")); settle(page, 1800); r.hold(.6)
-        r.move(1000, 640); r.scroll(1000, 16); r.hold(1.8)
+        r.move(1000, 640); r.scroll(900, 14); r.hold(1.4)
         r.flush()
         browser.close()
 

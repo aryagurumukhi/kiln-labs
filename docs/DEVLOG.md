@@ -104,3 +104,8 @@ The composition-only hull model is weak (R² 0.56), which matches Bartel et al. 
 - **Walkthrough video tooling** (`scripts/demo/`): `record.py` drives the live app with Playwright and the local Chrome to capture frames of each step; `compose.py` adds macOS `say` narration, code panels rendered from the real source files and chapter UI, and encodes a 1080p MP4 (imageio-ffmpeg). `docs/demo/index.html` is the player page. The rendered MP4 lives in `data/demo/` (git-ignored).
 - **Explainer** (`docs/explainer/index.html`) reworked into a software data-flow board with a "Detail A" SrTiO₃ perovskite (mp-5229) close-up.
 - **Walkthrough v2**: no narration. `record.py` now drives a tracked pointer (moves, clicks, typing, drags); `compose.py` draws a macOS-style cursor, click ripples and a cursor-following auto-zoom, with short title cards in the pitch-deck style (green→cream gradient, serif + tight grotesk, real wordmark in `assets/kiln-wordmark.png`, now also the app's sidebar logo via `st.logo`).
+
+## 2026-12-19 · Walkthrough v3 and Schrödinger-style viewer
+- Structure viewer rebuilt on three.js: PBR spheres, soft contact shadows, studio lighting, controls tucked into a View popover; crystallography moved to an expander.
+- Material page header cut to one metrics row; Analyze shows 8 core ranking columns (rest behind "Show every criterion", filters in a popover); Discover workflow editor and uploads collapsed.
+- Walkthrough: CAD-style client scene with the brief (`scripts/demo/client_scene.html`), original synthesised ambient score with click ticks (`scripts/demo/music.py`), one-family Helvetica Neue cards, 62 s total.

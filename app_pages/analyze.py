@@ -21,16 +21,18 @@ table = run.table()
 labels = {c.id: c.label for c in run.criteria}
 
 if view == "Ranking":
-    flt = st.container(horizontal=True, vertical_alignment="bottom")
-    conf = flt.pills("Confidence", ["high", "medium", "low"], selection_mode="multi", default=["high", "medium", "low"])
-    feas = flt.multiselect("Feasibility", sorted(table["feasibility"].unique()), default=sorted(table["feasibility"].unique()))
-    pareto_only = flt.toggle("Pareto-optimal only")
+    flt = st.container(horizontal=True, vertical_alignment="center")
+    with flt.popover("Filter", icon=":material/filter_list:"):
+        conf = st.pills("Confidence", ["high", "medium", "low"], selection_mode="multi", default=["high", "medium", "low"])
+        feas = st.multiselect("Feasibility", sorted(table["feasibility"].unique()), default=sorted(table["feasibility"].unique()))
+        pareto_only = st.toggle("Pareto-optimal only")
+    detail = flt.toggle("Show every criterion", False)
     view_df = table[table["confidence"].isin(conf or []) & table["feasibility"].isin(feas)]
     if pareto_only:
         view_df = view_df[view_df["pareto_front"] == 0]
-    show = ["rank", "formula", "uid", "spacegroup", "score", "score_p05", "score_p95", "coverage", "p_top_k", "weight_robustness", "pareto_front", "confidence", "feasibility"]
-    show += [c for c in view_df.columns if c.startswith("cat:")]
-    show += [f"d:{c.id}" for c in run.criteria]
+    show = ["rank", "formula", "uid", "score", "score_p05", "score_p95", "confidence", "feasibility"]
+    if detail:
+        show += ["spacegroup", "coverage", "p_top_k", "weight_robustness", "pareto_front"] + [c for c in view_df.columns if c.startswith("cat:")] + [f"d:{c.id}" for c in run.criteria]
     colcfg = {
         "score": st.column_config.ProgressColumn("Score", min_value=0.0, max_value=1.0, format="%.3f"),
         "score_p05": st.column_config.NumberColumn("p05", format="%.2f"),
