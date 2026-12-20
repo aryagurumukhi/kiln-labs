@@ -77,7 +77,7 @@ elif view == "Trade-offs":
     for front, group in df.groupby(df["pareto_front"].clip(upper=3)):
         fig.add_trace(go.Scatter(
             x=group[x], y=group[y], mode="markers", name="Pareto-optimal" if front == 0 else (f"Front {front}" if front < 3 else "Front ≥3"),
-            marker={"size": 11 if front == 0 else 7, "opacity": 0.95 if front == 0 else 0.55, "line": {"width": 1, "color": "#0E1114"}},
+            marker={"size": 11 if front == 0 else 7, "color": ["#2F7D55", "#7FB896", "#B8CFC0", "#D3DDD6"][int(front)], "opacity": 0.95 if front == 0 else 0.75, "line": {"width": 1, "color": "#FFFFFF"}},
             text=group["formula"] + " · " + group["uid"], customdata=group["score"],
             hovertemplate="%{text}<br>x=%{x:.3g}<br>y=%{y:.3g}<br>score=%{customdata:.3f}<extra></extra>",
         ))
@@ -114,8 +114,8 @@ elif view == "Uncertainty":
     top = table.head(30)
     fig = go.Figure(go.Scatter(
         x=top["score"], y=top["formula"] + " · " + top["uid"], mode="markers",
-        error_x={"type": "data", "symmetric": False, "array": (top["score_p95"] - top["score"]).fillna(0), "arrayminus": (top["score"] - top["score_p05"]).fillna(0), "color": "#7C9CBF"},
-        marker={"color": top["coverage"], "colorscale": [[0, "#3E3A35"], [1, "#D9703F"]], "size": 9, "colorbar": {"title": "coverage"}},
+        error_x={"type": "data", "symmetric": False, "array": (top["score_p95"] - top["score"]).fillna(0), "arrayminus": (top["score"] - top["score_p05"]).fillna(0), "color": "#7FB896"},
+        marker={"color": top["coverage"], "colorscale": [[0, "#C9D8CE"], [1, "#2F7D55"]], "size": 9, "colorbar": {"title": "coverage"}},
     ))
     fig.update_layout(height=760, yaxis={"autorange": "reversed"}, xaxis_title="Score (point estimate, 5–95% interval)", margin={"l": 10, "r": 10, "t": 10, "b": 10})
     st.plotly_chart(fig, key="unc", alt="Score intervals for the top 30 candidates")

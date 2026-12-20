@@ -5,358 +5,244 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Kiln Labs Works</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Questrial&family=Shadows+Into+Light+Two&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a product explainer in the team's pitch-deck style, calm and precise
-   IDEA an exploded CAD render of a physical "kiln" machine whose stacked modules are the pipeline stages
-   PICTURE a live three.js model: ghosted steel modules on a spine, candidate crystals flowing down, callouts with leader lines
-   COLOUR airy cool white ground, deep slate ink, ember orange accent for flow, selection and the shortlist
-   TYPE Lexend for titles and callout names, Figtree for text
-   LAYOUT laptop: modest title, model left (60%), stage panel right; phone: title, model with numbered pins, stage list */
-:root{color-scheme:light dark;--bg:light-dark(#f3f7f8,#0e1519);--panel:light-dark(#ffffff,#152026);--ink:light-dark(#173540,#e4edf0);--soft:light-dark(#5b7480,#9ab0ba);--rule:light-dark(#dde6ea,#24343c);--ember:light-dark(#d9662e,#f08a52);--emberbg:light-dark(#fbe7dc,#3a2218);--steel:light-dark(#9fb2bb,#5a6e78);--edge:light-dark(#2a4955,#a9c2cc)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE a product-design board for software, plain and natural, like a student's Shapr3D sheet
+   IDEA the Etana "How it works" board, but the object is a data flow: six CAD stations on plinths joined by arrows, plus an engineering "Detail A" of one real crystal
+   PICTURE an isometric flat-shaded scene of the pipeline (databases, sieve, crystal, neural net, bar chart, report) with hand-printed labels and shrinking candidate counts; a circular detail view of SrTiO3
+   COLOUR white-grey ground and parts, black outlines, greens for data, the crystal and the selected stage
+   TYPE League Spartan heading, Shadows Into Light Two callouts, Questrial text
+   LAYOUT title and five-dot timeline across the top, the flow full width beneath, then Detail A beside its facts; phone: the flow scrolls sideways */
+:root{color-scheme:light;--bg:#f2f2f1;--ink:#1d1d1d;--soft:#4b4f4d;--rule:#cfcfcf;--g:#3f7d58;--gl:#cfe3d5}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.cname{font-family:Lexend,Figtree,sans-serif;letter-spacing:-.02em}
-.band{padding:clamp(22px,3.2vw,44px) max(4vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-header h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
-header p{margin:0;color:var(--soft);max-width:62ch}
-.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}
-.fig{position:relative;height:min(80svh,740px);min-height:460px;overflow:hidden}
-.fig canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
-.fig svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.call{position:absolute;max-width:190px;cursor:pointer;transition:opacity .2s}
-.call.l{text-align:right}
-.cname{display:block;font-size:14.5px;font-weight:700;line-height:1.2}
-.cdesc{display:block;font-size:13px;color:var(--soft);line-height:1.3}
-.call.on .cname{color:var(--ember)}
-.pin{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--panel);border:1.5px solid var(--edge);font:600 13px/21px Figtree;text-align:center;cursor:pointer;display:none}
-.pin.on{background:var(--ember);border-color:var(--ember);color:#fff}
-.ctrl{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
-button,.rng{font:600 14px Figtree;color:var(--ink);background:var(--panel);border:1.5px solid var(--rule);border-radius:999px;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:10px}
-button{cursor:pointer}button:hover{border-color:var(--edge)}button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
-button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-input[type=range]{width:130px;accent-color:var(--ember);height:28px}
-.hint{position:absolute;top:0;right:0;font-size:13px;color:var(--soft)}
-aside{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:22px}
-.num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--ember);color:#fff;font:700 15px/30px Lexend;justify-content:center;margin-bottom:10px}
-aside h2{font-size:26px;line-height:1.1;margin:0 0 8px}
-aside .lead{margin:0 0 14px}
-.facts{display:grid;gap:8px;margin:0 0 14px;padding:0;list-style:none}
-.facts li{border-top:1px solid var(--rule);padding-top:8px;font-size:15px}
-.facts b{font-family:Lexend;font-weight:700;white-space:nowrap}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font:600 13px Figtree;border-radius:6px;padding:3px 8px;background:var(--emberbg);color:var(--ink)}
-.steps{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin-top:16px}
-.steps button{min-height:44px;padding:0;justify-content:center;border-radius:8px;font-size:13px}
-.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
-.legend div{border-top:2px solid var(--ink);padding-top:10px}
-.legend b{font-family:Lexend;display:block}
-.legend span{color:var(--soft);font-size:15px}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:18px;margin-top:22px}
-.figs b{display:block;font:700 clamp(26px,3vw,36px)/1.1 Lexend;color:var(--ink);white-space:nowrap}
-.figs span{font-size:14px;color:var(--soft)}
-h3{font-size:22px;margin:0}
-.foot{font-size:13px;color:var(--soft);margin-top:18px}
-@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.fig{height:62svh;min-height:420px}.call{display:none}.pin{display:block}.hint{display:none}}
-@media(max-width:600px){.fig{height:56svh;min-height:380px}input[type=range]{width:96px}.steps{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){.call{transition:none}}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Questrial,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1440px;margin:0 auto;padding:clamp(16px,2.5vw,36px) max(3vw,16px)}
+h1{font:700 clamp(36px,4vw,54px)/1 "League Spartan",sans-serif;text-transform:uppercase;text-align:center;margin:6px 0 8px}
+.sub{text-align:center;color:var(--soft);margin:0 auto 22px;max-width:56ch}
+.tl{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--rule);max-width:1180px}
+.tl li{position:relative;padding:20px 12px 0;text-align:center;font-size:15.5px;line-height:1.45;cursor:pointer}
+.tl li::before{content:"";position:absolute;top:-5px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#555}
+.tl li.on::before{background:var(--g);box-shadow:0 0 0 4px var(--gl)}
+.tl li:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.scroll{overflow-x:auto;margin-top:8px}
+.flow{position:relative;height:min(44svh,400px);min-height:320px;min-width:900px}
+.flow canvas,.det canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.flow svg,.det svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.lab{position:absolute;font:17px/1.1 "Shadows Into Light Two",cursive;text-transform:uppercase;text-align:center;white-space:pre-line;width:150px;margin-left:-75px;pointer-events:none}
+.lab.on{color:var(--g)}
+.cnt{position:absolute;font:14px Questrial;color:var(--soft);white-space:nowrap;transform:translate(-50%,-50%);background:var(--bg);padding:0 4px;pointer-events:none}
+.mark{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border:1.5px solid var(--ink);border-radius:50%;font:17px/27px "Shadows Into Light Two";text-align:center;pointer-events:none;background:var(--bg)}
+.lower{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:center;border-top:1px solid var(--rule);margin-top:14px;padding-top:18px}
+.det{position:relative;width:min(100%,400px);aspect-ratio:1;border:1.5px solid var(--ink);border-radius:50%;overflow:hidden;margin:0 auto;background:#f7f7f6}
+.dettag{font:19px "Shadows Into Light Two";text-transform:uppercase;text-align:center;margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:15px;margin-top:4px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid var(--ink);margin-right:6px;vertical-align:-1px}
+h2{font:700 24px/1.1 "League Spartan",sans-serif;margin:0 0 6px}
+.facts{margin:10px 0 0;padding:0;list-style:none}
+.facts li{border-top:1px solid var(--rule);padding:8px 0;display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px}
+.facts span{color:var(--soft)}
+.note{font-size:13px;color:var(--soft);margin-top:16px}
+.hint{font-size:14px;color:var(--soft);text-align:right;margin:4px 0 0}
+@media(max-width:900px){.tl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px;border:0}.tl li{border-top:1px solid var(--rule)}.lower{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.facts li{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
 </head>
 <body>
-<header class="band wrap" style="padding-bottom:0">
-  <h1>How Kiln Labs works</h1>
-  <p>Kiln takes thousands of computer-proposed materials and narrows them to the few worth making in a lab. Each module of the machine below is one stage. Drag to rotate, pull the slider to assemble it, and click any part to see what it does.</p>
-</header>
-
-<main class="band wrap" style="padding-top:0">
-  <div class="stage">
-    <div class="col">
-    <div class="fig" id="fig">
-      <canvas id="cv" aria-label="Interactive 3D exploded model of the Kiln Labs pipeline"></canvas>
-      <svg id="lines"></svg>
-      <div id="calls"></div>
-      <span class="hint">Drag to rotate · scroll to zoom</span>
-    </div>
-    <div class="ctrl">
-        <button id="play" class="on" type="button" aria-pressed="true">Tour on</button>
-        <label class="rng" for="explode">Assembled <input id="explode" type="range" min="0" max="100" value="100"> Exploded</label>
-    </div>
-    </div>
-    <aside aria-live="polite">
-      <span class="num" id="pnum">1</span>
-      <h2 id="ptitle"></h2>
-      <p class="lead" id="plead"></p>
-      <ul class="facts" id="pfacts"></ul>
-      <div class="tags" id="ptags"></div>
-      <div class="steps" id="steps"></div>
-    </aside>
+<div class="wrap">
+  <h1>How it works</h1>
+  <p class="sub">Kiln is software. It takes thousands of computer-proposed materials and narrows them to the few worth making in a lab.</p>
+  <ol class="tl" id="tl">
+    <li tabindex="0" data-i="0" class="on">Pulls candidates from Materials Project and Alexandria, or from files your own AI produced.</li>
+    <li tabindex="0" data-i="1">Checks every record, merges duplicates and throws out broken structures.</li>
+    <li tabindex="0" data-i="2">Tests each crystal's stability, and whether it survives acid, base or voltage.</li>
+    <li tabindex="0" data-i="3">AI models fill in missing properties, each with an error range.</li>
+    <li tabindex="0" data-i="4">Scores, ranks and returns a shortlist and the next experiments to run.</li>
+  </ol>
+  <div class="scroll">
+    <div class="flow" id="vF"><canvas id="cF" aria-label="Isometric flow of the Kiln pipeline: data sources, clean and check, structure and stability, AI predictions, score and rank, shortlist and report"></canvas><svg id="sF"></svg><div id="lF"></div></div>
   </div>
-</main>
-
-<section class="band" style="background:var(--panel);border-block:1px solid var(--rule)">
-  <div class="wrap">
-    <h3>Every number carries its source</h3>
-    <div class="legend">
-      <div><b>DB · database</b><span>Simulated values from Materials Project or Alexandria</span></div>
-      <div><b>CALC · calculated</b><span>Worked out by Kiln with a published formula</span></div>
-      <div><b>ML · prediction</b><span>A model's estimate, always with its error range</span></div>
-      <div><b>REF · reference</b><span>Tables such as element prices and abundance</span></div>
-      <div><b>HEUR · rule of thumb</b><span>Screening flags, such as toxic elements</span></div>
+  <p class="hint">Drag to turn the flow · click a step to highlight it</p>
+  <div class="lower">
+    <div>
+      <div class="det" id="vX"><canvas id="cX" aria-label="Detail A: SrTiO3 cubic perovskite, a 2 by 2 by 2 block with TiO6 octahedra"></canvas><svg id="sX"></svg><div id="lX"></div></div>
+      <div class="dettag">Detail A · <span style="text-transform:none">SrTiO₃</span> perovskite</div>
+      <div class="legend"><span><i class="dot" style="background:#e2e7e3"></i>Sr</span><span><i class="dot" style="background:#3c6f51"></i>Ti</span><span><i class="dot" style="background:#a8c9b3"></i>O</span><span><i class="dot" style="background:#7fae8e;opacity:.6;border-radius:2px"></i>TiO₆ octahedron</span></div>
     </div>
-    <div class="figs">
-      <div><b>154,377</b><span>Materials Project records used to train Kiln's models</span></div>
-      <div><b>0.155 eV/atom</b><span>formation-energy error on chemistries never seen in training</span></div>
-      <div><b>90.3%</b><span>of true values inside the "90% sure" range</span></div>
-      <div><b>400 → 10</b><span>alkaline OER demo run: candidates in, experiment batch out</span></div>
+    <div>
+      <h2>What Kiln checks on one candidate</h2>
+      <p style="margin:0;color:var(--soft)">Strontium titanate, a well-known water-splitting photocatalyst, as Kiln sees it. Values from Materials Project record mp-5229.</p>
+      <ul class="facts">
+        <li><b>Structure</b><span>Cubic perovskite, space group Pm-3m, 5 atoms per cell; each Ti sits inside six O atoms</span></li>
+        <li><b>Lattice a</b><span>3.913 Å computed (DFT); about 3.905 Å measured</span></li>
+        <li><b>Ti–O bond</b><span>1.96 Å</span></li>
+        <li><b>Stability</b><span>0.000 eV/atom above the convex hull, so it is stable</span></li>
+        <li><b>Band gap</b><span>1.77 eV computed vs about 3.2 eV measured; Kiln flags that this kind of DFT underestimates gaps</span></li>
+        <li><b>Made before?</b><span>Yes: 35 matching structures in the ICSD experimental database</span></li>
+      </ul>
     </div>
-    <p class="foot">Figures are from the Kiln Labs build (Nov 2026). The 3D model is a diagram of the software, not a physical device.</p>
   </div>
-</section>
+  <p class="note">Counts on the arrows are from Kiln's alkaline water-splitting demo run (400 candidates in, 10 experiments out). The objects in the flow are drawings of software stages, not machines.</p>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 (()=>{
-const STAGES = [
-  {n:"Candidate intake", d:"Databases and your own files", lead:"Pulls candidate materials from open databases, or reads the ones your own AI generated.", facts:[["Materials Project + Alexandria","searched through one interface"],["CIF, POSCAR, XYZ, ZIP, CSV","accepted for uploaded candidates"],["Up to 20,000","candidates per upload"]], tags:["DB"]},
-  {n:"Validate & clean", d:"One format, no duplicates", lead:"Converts every record into one format, merges the same material found in two databases, and rejects broken structures.", facts:[["Overlapping atoms, wrong formulas","caught and rejected"],["Charge balance","checked for ionic compounds"],["Database vs model","disagreements flagged, never altered"]], tags:["CALC","HEUR"]},
-  {n:"Stability core", d:"Will it hold together?", lead:"Checks whether each material is thermodynamically stable, and whether it survives the acid, base or voltage it will work in.", facts:[["Convex hull","energy above the most stable mix of competing phases"],["Pourbaix","stability at your operating pH and voltage"],["Same-model hulls","for invented structures, so model bias cancels"]], tags:["DB","CALC"]},
-  {n:"ML engine", d:"Predictions with error bars", lead:"A graph neural network reads the crystal; Kiln's own models predict from the formula alone. Every prediction comes with a calibrated range.", facts:[["M3GNet","pretrained crystal-graph network, 0.075 eV/atom vs MP"],["0.155 eV/atom","formation-energy error on unseen chemistries"],["90.3%","of true values fall inside the 90% range"]], tags:["ML"]},
-  {n:"Application profiles", d:"Ten scoring recipes", lead:"Each use has its own recipe of what good means, plus an honest list of what Kiln cannot check yet.", facts:[["Hydrogen","OER and HER catalysts, photocatalysts"],["Batteries","cathodes and solid electrolytes"],["Solar & thermal","PV absorbers, thermoelectrics, storage, ceramics"]], tags:["CALC"]},
-  {n:"Cost & safety", d:"Can the world supply it?", lead:"Scores raw-material cost, how rare the scarcest element is, how concentrated its supply is, and toxic ingredients.", facts:[["Price & abundance","per element, weighted by mass"],["Supply concentration","HHI index; EU 2023 critical-materials list"],["Hazard flags","Pb, Cd, Hg, As, Tl, Be and others"]], tags:["REF","HEUR"]},
-  {n:"Uncertainty & ranking", d:"How sure is the order?", lead:"Combines the scores, then reruns the ranking hundreds of times to see which results hold up.", facts:[["300 samples","give each score a 5–95% range"],["200 weight shuffles","test whether the order depends on your priorities"],["Pareto fronts","show the best trade-offs"]], tags:["CALC","ML"]},
-  {n:"Shortlist & next experiments", d:"What to make first", lead:"A ranked shortlist with reasons, a ledger of what is known versus unresolved about making each one, and a varied batch of lab experiments.", facts:[["Feasibility ledger","known · indirect · unresolved"],["Experiment batch","balances score, uncertainty and variety"],["Exports","CSV, JSON and a written report"]], tags:["CALC"]},
-  {n:"Research assistant", d:"Ask why", lead:"Explains why a material ranked where it did and finds papers, citing candidate IDs and DOIs instead of guessing.", facts:[["Grounded answers","only from the run's own data"],["Literature","OpenAlex, with Crossref as backup"],["Compare","any candidates side by side"]], tags:["DB","REF"]}
-];
-const $ = id => document.getElementById(id);
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let sel = 0, touring = !reduce, explode = 1, lastSwitch = 0;
-
-// ---------- side panel ----------
-$("steps").innerHTML = STAGES.map((s,i)=>`<button type="button" data-i="${i}" aria-label="${s.n}">${i+1}</button>`).join("");
-function panel(){
-  const s = STAGES[sel];
-  $("pnum").textContent = sel+1; $("ptitle").textContent = s.n; $("plead").textContent = s.lead;
-  $("pfacts").innerHTML = s.facts.map(f=>`<li><b>${f[0]}</b> — ${f[1]}</li>`).join("");
-  $("ptags").innerHTML = s.tags.map(t=>`<span class="tag">${t}</span>`).join("");
-  document.querySelectorAll("#steps button").forEach((b,i)=>b.classList.toggle("on", i===sel));
-  document.querySelectorAll(".call,.pin").forEach(c=>c.classList.toggle("on", +c.dataset.i===sel));
+const $=id=>document.getElementById(id);
+if(!window.THREE){ $("vF").insertAdjacentHTML("beforeend",'<p style="position:absolute;top:40%;width:100%;text-align:center">The 3D drawings could not load.</p>'); return; }
+const C={pl:new THREE.Color("#e6e7e5"),pl2:new THREE.Color("#d3d6d3"),dark:new THREE.Color("#2b2e2c"),mid:new THREE.Color("#7d827f"),metal:new THREE.Color("#b3b8b5"),g:new THREE.Color("#3c6f51"),g2:new THREE.Color("#7fae8e"),g3:new THREE.Color("#a8c9b3"),sr:new THREE.Color("#e2e7e3"),hi:new THREE.Color("#cfe3d5")};
+const LINE=new THREE.LineBasicMaterial({color:0x1d1d1d}), WIRE=new THREE.LineBasicMaterial({color:0x8e9390,transparent:true,opacity:.35});
+function solid(geo,color,o={}){
+  const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color,flatShading:true,map:o.map||null,transparent:!!o.op,opacity:o.op||1,depthWrite:!o.op,side:o.ds?THREE.DoubleSide:THREE.FrontSide}));
+  if(o.edges!==false) m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,o.angle||25),o.line||LINE));
+  if(o.wire) m.add(new THREE.LineSegments(new THREE.WireframeGeometry(geo),WIRE));
+  m.userData.base=color.clone(); return m;
 }
-function choose(i, fromUser){ sel=i; if(fromUser){ touring=false; syncPlay(); } panel(); restyle(); }
-$("steps").addEventListener("click", e=>{ const b=e.target.closest("button"); if(b) choose(+b.dataset.i, true); });
-function syncPlay(){ const p=$("play"); p.classList.toggle("on", touring); p.textContent = touring ? "Tour on" : "Tour off"; p.setAttribute("aria-pressed", touring); }
-$("play").addEventListener("click", ()=>{ touring=!touring; lastSwitch=performance.now(); syncPlay(); });
-$("explode").addEventListener("input", e=>{ explode = e.target.value/100; });
-syncPlay();
+const box=(w,h,d,sx=1,sy=1,sz=1)=>{ const g=new THREE.BoxGeometry(w,h,d,sx,sy,sz); g.translate(0,h/2,0); return g; };
+const cyl=(r,h,n=16)=>{ const g=new THREE.CylinderGeometry(r,r,h,n); g.translate(0,h/2,0); return g; };
+function tex(draw,w=512,h=512){ const c=document.createElement("canvas"); c.width=w; c.height=h; draw(c.getContext("2d"),w,h); return new THREE.CanvasTexture(c); }
+function sphere(r,color){ return new THREE.Mesh(new THREE.SphereGeometry(r,22,16),new THREE.MeshPhongMaterial({color,shininess:40,specular:0x333333})); }
+function stick(a,b,r,color){ const d=a.distanceTo(b), m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d,10),new THREE.MeshLambertMaterial({color})); m.position.copy(a).add(b).multiplyScalar(.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize()); return m; }
+const line=(pts)=>new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts.map(p=>new THREE.Vector3(...p))),LINE);
 
-// ---------- 3D ----------
-const fig=$("fig"), cv=$("cv");
-if(!window.THREE){ fig.insertAdjacentHTML("beforeend",'<p style="position:absolute;top:40%;width:100%;text-align:center">The 3D model could not load. The stage panel still explains each step.</p>'); panel(); return; }
-const probe=document.createElement("i"); probe.style.display="none"; document.body.appendChild(probe);
-const css = k => { probe.style.color=`var(${k})`; return getComputedStyle(probe).color; };
-const renderer = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(32,1,0.1,100);
-camera.position.set(7.5,4.2,9.5);
-const controls = new THREE.OrbitControls(camera, cv);
-controls.enableDamping=true; controls.enablePan=false; controls.enableZoom=false;
-controls.autoRotate=!reduce; controls.autoRotateSpeed=0.6;
-scene.add(new THREE.HemisphereLight(0xffffff,0x8899a0,0.95));
-const sun=new THREE.DirectionalLight(0xffffff,0.85); sun.position.set(5,9,6); scene.add(sun);
-const rim=new THREE.DirectionalLight(0xffffff,0.35); rim.position.set(-6,2,-5); scene.add(rim);
-
-const C={};
-function readColors(){ C.steel=new THREE.Color(css("--steel")); C.edge=new THREE.Color(css("--edge")); C.ember=new THREE.Color(css("--ember")); C.soft=new THREE.Color(css("--soft")); }
-readColors();
-
-const modules=[], parts=[];
-function part(geo, opts={}){
-  const mat=new THREE.MeshStandardMaterial({color:opts.color||C.steel, metalness:.35, roughness:.38, transparent:true, opacity:opts.op??.5, depthWrite:false, side:THREE.DoubleSide, emissive:opts.emissive||0x000000});
-  const mesh=new THREE.Mesh(geo,mat);
-  const ln=new THREE.LineSegments(new THREE.EdgesGeometry(geo, opts.angle||20), new THREE.LineBasicMaterial({color:C.edge, transparent:true, opacity:.7}));
-  mesh.add(ln); mesh.userData={baseOp:opts.op??.5, accent:!!opts.accent, line:ln};
-  parts.push(mesh); return mesh;
-}
-function moduleGroup(i, height){ const g=new THREE.Group(); g.userData={i, h:height}; modules.push(g); scene.add(g); return g; }
-
-// 1 intake hopper
-{ const g=moduleGroup(0,1.0);
-  const pts=[[.42,-.5],[.5,-.38],[1.3,.38],[1.38,.5]].map(p=>new THREE.Vector2(p[0],p[1]));
-  g.add(part(new THREE.LatheGeometry(pts,48),{op:.42}));
-  const ring=part(new THREE.TorusGeometry(1.38,.045,10,64),{op:.9,color:C.ember,accent:true}); ring.rotation.x=Math.PI/2; ring.position.y=.5; g.add(ring); }
-// 2 validation sieve
-{ const g=moduleGroup(1,.3);
-  g.add(part(new THREE.CylinderGeometry(1.25,1.25,.14,64),{op:.55}));
-  const holes=new THREE.Group();
-  for(let x=-1;x<=1.001;x+=.25)for(let z=-1;z<=1.001;z+=.25){ if(x*x+z*z>1.0)continue; const h=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.16,12), new THREE.MeshBasicMaterial({color:C.edge,transparent:true,opacity:.35})); h.position.set(x,0,z); holes.add(h); }
-  g.add(holes); }
-// 3 stability core with a real rocksalt unit cell
-{ const g=moduleGroup(2,1.1);
-  g.add(part(new THREE.CylinderGeometry(1.05,1.05,1.1,64,1,true),{op:.16}));
-  g.add(part(new THREE.CylinderGeometry(1.12,1.12,.08,64),{op:.6}).translateY(-.55));
-  g.add(part(new THREE.CylinderGeometry(1.12,1.12,.08,64),{op:.6}).translateY(.55));
-  const cell=new THREE.Group(), a=.7, half=a/2;
-  const sites=[]; for(let x=0;x<=2;x++)for(let y=0;y<=2;y++)for(let z=0;z<=2;z++){ sites.push([x,y,z,(x+y+z)%2]); }
-  for(const s of sites){ const m=new THREE.Mesh(new THREE.SphereGeometry(s[3]?.075:.105,20,14), new THREE.MeshStandardMaterial({color:s[3]?C.ember:C.edge,metalness:.2,roughness:.4})); m.position.set(s[0]*half-half,s[1]*half-half,s[2]*half-half); cell.add(m); }
-  const box=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(a,a,a)), new THREE.LineBasicMaterial({color:C.edge,transparent:true,opacity:.7})); cell.add(box);
-  g.add(cell); g.userData.spin=cell; }
-// 4 ML engine: housing with a small graph network
-{ const g=moduleGroup(3,.8);
-  g.add(part(new THREE.BoxGeometry(2,.8,2),{op:.2}));
-  const net=new THREE.Group(), layers=[[-.6,4],[0,5],[.6,3]], nodes=[];
-  for(const [x,n] of layers) for(let k=0;k<n;k++){ const z=(k-(n-1)/2)*.36; const m=new THREE.Mesh(new THREE.SphereGeometry(.07,16,12), new THREE.MeshStandardMaterial({color:C.edge,emissive:C.ember,emissiveIntensity:0})); m.position.set(x,0,z); net.add(m); nodes.push(m); }
-  const lp=[]; for(let i=0;i<4;i++)for(let j=4;j<9;j++)lp.push(nodes[i].position,nodes[j].position); for(let i=4;i<9;i++)for(let j=9;j<12;j++)lp.push(nodes[i].position,nodes[j].position);
-  net.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(lp), new THREE.LineBasicMaterial({color:C.edge,transparent:true,opacity:.35})));
-  g.add(net); g.userData.nodes=nodes; }
-// 5 application profiles: ring of ten fins
-{ const g=moduleGroup(4,.7);
-  g.add(part(new THREE.CylinderGeometry(1.2,1.2,.08,64),{op:.55}).translateY(-.3));
-  for(let k=0;k<10;k++){ const f=part(new THREE.BoxGeometry(.06,.55,.42),{op:.55}); const t=k/10*Math.PI*2; f.position.set(Math.cos(t)*.95,0,Math.sin(t)*.95); f.rotation.y=-t; g.add(f); }
-  const hub=part(new THREE.CylinderGeometry(.28,.28,.55,32),{op:.7,color:C.ember,accent:true}); g.add(hub); }
-// 6 cost & safety: periodic-table tiles
-{ const g=moduleGroup(5,.35);
-  g.add(part(new THREE.BoxGeometry(2.1,.1,2.1),{op:.5}).translateY(-.08));
-  let s=7; const rnd=()=> (s=s*16807%2147483647)/2147483647;
-  for(let x=0;x<5;x++)for(let z=0;z<5;z++){ const hot=rnd()<.18; const t=part(new THREE.BoxGeometry(.32,.08+(hot?.1:0),.32),{op:hot?.85:.55,color:hot?C.ember:C.steel,accent:hot}); t.position.set((x-2)*.38,.04+(hot?.05:0),(z-2)*.38); g.add(t); } }
-// 7 uncertainty & ranking: dial drum with Pareto bars
-{ const g=moduleGroup(6,.8);
-  g.add(part(new THREE.CylinderGeometry(1.0,1.0,.45,64),{op:.4}).translateY(-.15));
-  for(let k=0;k<24;k++){ const t=k/24*Math.PI*2, tk=new THREE.Mesh(new THREE.BoxGeometry(.03,.12,.03), new THREE.MeshBasicMaterial({color:C.edge})); tk.position.set(Math.cos(t)*1.02,.1,Math.sin(t)*1.02); g.add(tk); }
-  [.55,.42,.33,.26,.2,.16].forEach((h,k)=>{ const b=part(new THREE.BoxGeometry(.16,h,.16),{op:k===0?.9:.55,color:k===0?C.ember:C.steel,accent:k===0}); b.position.set((k-2.5)*.24,.08+h/2,0); g.add(b); }); }
-// 8 output tray with shortlist crystals
-{ const g=moduleGroup(7,.45);
-  g.add(part(new THREE.CylinderGeometry(1.35,1.2,.16,64),{op:.55}));
-  const lip=part(new THREE.TorusGeometry(1.35,.05,10,64),{op:.8}); lip.rotation.x=Math.PI/2; lip.position.y=.08; g.add(lip);
-  const out=[]; for(let k=0;k<5;k++){ const c=new THREE.Mesh(new THREE.OctahedronGeometry(.16), new THREE.MeshStandardMaterial({color:C.ember,emissive:C.ember,emissiveIntensity:.35,metalness:.1,roughness:.3})); const t=k/5*Math.PI*2; c.position.set(Math.cos(t)*.55,.25,Math.sin(t)*.55); g.add(c); out.push(c); }
-  g.userData.out=out; }
-// 9 research assistant side pod (clips to the spine like an accessory)
-const pod=new THREE.Group(); pod.userData={i:8,h:0}; scene.add(pod); modules.push(pod);
-{ const body=part(new THREE.BoxGeometry(.55,.85,.4),{op:.55}); pod.add(body);
-  const face=part(new THREE.BoxGeometry(.4,.22,.02),{op:.9,color:C.ember,accent:true}); face.position.set(0,.15,.21); pod.add(face);
-  const arm=part(new THREE.CylinderGeometry(.04,.04,1.6,12),{op:.7}); arm.rotation.z=Math.PI/2; arm.position.x=-.95; pod.add(arm); }
-
-// spine
-const spine=part(new THREE.CylinderGeometry(.07,.07,1,16),{op:.6}); scene.add(spine);
-
-// layout from the explode factor
-const centers=new Array(8).fill(0);
-function layout(){
-  const gap=.08+explode*1.15; let y=0; const top=[];
-  for(let i=0;i<8;i++){ const h=modules[i].userData.h; y-=h/2; centers[i]=y; y-=h/2+gap; }
-  const mid=(centers[0]+centers[7])/2;
-  for(let i=0;i<8;i++){ centers[i]-=mid; modules[i].position.y=centers[i]; }
-  pod.position.set(2.15+explode*.4, centers[3], 0);
-  const span=centers[0]-centers[7]+1.6; spine.scale.y=span; spine.position.y=(centers[0]+centers[7])/2;
-  const needH=span+1.4, needW=(W>=640?7.6:5.6);
-  const t=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
-  fitDist=Math.max(needH/(2*t), needW/(2*t*camera.aspect));
-}
-let fitDist=14, userZoom=1;
-
-// candidate particles flowing down the stack
-const REJECT=[0,.06,.28,.08,.12,.18,.45,0];
-const flow=[];
-for(let k=0;k<70;k++){ const m=new THREE.Mesh(new THREE.BoxGeometry(.09,.09,.09), new THREE.MeshStandardMaterial({color:C.soft,transparent:true,opacity:.9})); scene.add(m); flow.push({m,t:-Math.random()*8,ang:Math.random()*6.28,r:.25+Math.random()*.7,out:false,stage:0}); }
-function resetP(p){ p.t=-Math.random()*1.5; p.out=false; p.stage=0; p.ang=Math.random()*6.28; p.r=.25+Math.random()*.7; p.m.material.color.copy(C.soft); p.m.material.opacity=.9; p.vy=0; }
-function stepFlow(dt){
-  for(const p of flow){
-    const m=p.m;
-    if(p.t<0){ p.t+=dt*.6; m.visible=false; continue; }
-    m.visible=true;
-    if(p.out){ m.position.x+=Math.cos(p.ang)*dt*1.6; m.position.z+=Math.sin(p.ang)*dt*1.6; m.position.y-=dt*1.2; m.material.opacity-=dt*.7; if(m.material.opacity<=0) resetP(p); continue; }
-    p.t+=dt*.45; const s=Math.min(Math.floor(p.t),7), f=p.t-s;
-    if(s>p.stage){ p.stage=s; if(Math.random()<REJECT[s]){ p.out=true; p.ang=Math.random()*6.28; continue; } }
-    if(p.t>=8.6){ resetP(p); continue; }
-    const y0=centers[s]+ .55, y1=s<7?centers[s+1]+.55:centers[7]+.25;
-    m.position.y=y0+(y1-y0)*f; p.ang+=dt*.8;
-    const r=s===7?.55:p.r*(1-.35*Math.sin(f*Math.PI));
-    m.position.x=Math.cos(p.ang)*r; m.position.z=Math.sin(p.ang)*r;
-    m.rotation.x+=dt*2; m.rotation.y+=dt*1.5;
-    m.material.color.copy(s>=6?C.ember:C.soft);
+// SrTiO3 perovskite block: n×n×n cells, Sr at corners, Ti at body centres, O at face centres, TiO6 octahedra
+function perovskite(n,L,octa=true){
+  const g=new THREE.Group(), seen=new Set(), O=[], key=v=>v.toArray().map(x=>x.toFixed(3)).join(",");
+  for(let i=0;i<=n;i++)for(let j=0;j<=n;j++)for(let k=0;k<=n;k++){ const s=sphere(.16*L,C.sr); s.position.set(i*L,j*L,k*L); g.add(s); }
+  const ax=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]], faces=[[0,2,4],[2,1,4],[1,3,4],[3,0,4],[2,0,5],[1,2,5],[3,1,5],[0,3,5]];
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++)for(let k=0;k<n;k++){
+    const ti=new THREE.Vector3((i+.5)*L,(j+.5)*L,(k+.5)*L), t=sphere(.13*L,C.g); t.position.copy(ti); g.add(t);
+    const verts=ax.map(a=>ti.clone().add(new THREE.Vector3(...a).multiplyScalar(L/2)));
+    for(const vv of verts){ g.add(stick(ti,vv,.025*L,C.mid)); const kk=key(vv); if(!seen.has(kk)){ seen.add(kk); O.push(vv); } }
+    if(octa){ const p=[]; for(const tri of faces) for(const q of tri) p.push(...verts[q].toArray());
+      const geo=new THREE.BufferGeometry(); geo.setAttribute("position",new THREE.Float32BufferAttribute(p,3)); geo.computeVertexNormals();
+      g.add(solid(geo,C.g2,{op:.32,ds:true,angle:1,line:new THREE.LineBasicMaterial({color:0x2f5a40})})); }
   }
+  for(const vv of O){ const o=sphere(.1*L,C.g3); o.position.copy(vv); g.add(o); }
+  const cell=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(n*L,n*L,n*L)),LINE); cell.position.set(n*L/2,n*L/2,n*L/2); g.add(cell);
+  g.position.set(-n*L/2,-n*L/2,-n*L/2); const wrap=new THREE.Group(); wrap.add(g); return wrap;
 }
 
-// selection styling
-function restyle(){
-  for(const g of modules){ const on=g.userData.i===sel;
-    g.traverse(o=>{ if(!o.userData||o.userData.baseOp===undefined) return;
-      o.material.opacity = on ? Math.min(1,o.userData.baseOp+.3) : o.userData.baseOp*.75;
-      o.userData.line.material.color.copy(on ? C.ember : C.edge);
-      o.userData.line.material.opacity = on ? 1 : .55; }); }
+// ---------- the flow ----------
+const sceneF=new THREE.Scene(); sceneF.add(new THREE.AmbientLight(0xffffff,.55)); const dl=new THREE.DirectionalLight(0xffffff,.6); dl.position.set(5,10,7); sceneF.add(dl);
+const GAP=4.6, stations=[];
+function plinth(i){ const g=new THREE.Group(); g.position.x=(i-2.5)*GAP; sceneF.add(g); const p=solid(box(3.0,.18,2.6,4,1,3),C.pl,{wire:true}); g.add(p); g.userData.plinth=p; stations.push(g); return g; }
+// 0 data sources: two databases and a stack of CIF files
+{ const g=plinth(0);
+  [[-.6,-.35,"MP"],[.55,-.55,"ALEX"]].forEach(([x,z,t])=>{ for(let k=0;k<3;k++){ const d=solid(cyl(.42,.32,20),k===2?C.pl2:C.pl,{angle:30}); d.position.set(x,.2+k*.36,z); g.add(d); }
+    const lab=new THREE.Mesh(new THREE.PlaneGeometry(.5,.2),new THREE.MeshBasicMaterial({map:tex((c,w,h)=>{c.fillStyle="#2b2e2c";c.fillRect(0,0,w,h);c.fillStyle="#e6e7e5";c.font="bold 64px sans-serif";c.textAlign="center";c.fillText(t,w/2,82);},256,110)})); lab.position.set(x,.75,z+.425); g.add(lab); });
+  for(let k=0;k<4;k++){ const s=solid(box(.8,.035,1.0),C.sr); s.position.set(.45+k*.03,.19+k*.04,.6-k*.03); s.rotation.y=-.12+k*.05; g.add(s); }
+  const top=new THREE.Mesh(new THREE.PlaneGeometry(.78,.98),new THREE.MeshBasicMaterial({map:tex((c,w,h)=>{c.fillStyle="#f4f5f3";c.fillRect(0,0,w,h);c.fillStyle="#1d1d1d";c.font="bold 54px monospace";c.fillText("data_",30,80);c.font="32px monospace";["_cell_length_a","_symmetry_space","_atom_site_label","Ti1 .5 .5 .5","O1  .5 .5 0","Sr1 0  0  0"].forEach((l,k)=>c.fillText(l,30,150+k*56));})}));
+  top.rotation.x=-Math.PI/2; top.rotation.z=.03; top.position.set(.54,.345,.51); g.add(top); }
+// 1 clean & check: a sieve funnel on a stand, rejected records beside it
+{ const g=plinth(1);
+  const funnel=solid(new THREE.CylinderGeometry(.8,.2,.8,14,2,true),C.pl2,{ds:true,wire:true}); funnel.position.y=1.3; g.add(funnel);
+  const mesh=new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.CircleGeometry(.78,14)),LINE); mesh.rotation.x=-Math.PI/2; mesh.position.y=1.7; g.add(mesh);
+  for(let k=0;k<3;k++){ const a=k/3*Math.PI*2, leg=solid(box(.05,.95,.05),C.metal); leg.position.set(Math.cos(a)*.55,.18,Math.sin(a)*.55); g.add(leg); }
+  const ring=solid(new THREE.TorusGeometry(.56,.03,6,18).rotateX(Math.PI/2),C.metal,{edges:false}); ring.position.y=1.1; g.add(ring);
+  for(let k=0;k<3;k++){ const c=solid(box(.22,.22,.22),C.pl2); c.position.set(.9+k*.12,.18,.55+k*.28); c.rotation.y=k*.5; g.add(c); g.add(line([[.82+k*.12,.43,.47+k*.28],[.98+k*.12,.43,.63+k*.28],[.98+k*.12,.43,.47+k*.28],[.82+k*.12,.43,.63+k*.28]])); }
+  for(let k=0;k<3;k++){ const c=solid(box(.18,.18,.18),C.g); c.position.set(-.1+k*.25,.18,-.2); g.add(c); } }
+// 2 structure & stability: crystal on a post and a convex-hull plot card
+{ const g=plinth(2);
+  const post=solid(cyl(.09,.8,10),C.metal); post.position.set(-.4,.18,0); g.add(post);
+  const cr=perovskite(1,.75); cr.position.set(-.4,1.4,0); g.add(cr); g.userData.crystal=cr;
+  const card=solid(box(1.2,1.1,.04),C.sr); card.position.set(.75,.18,-.6); card.rotation.y=-.35; g.add(card);
+  const hull=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.0),new THREE.MeshBasicMaterial({map:tex((c,w,h)=>{c.fillStyle="#f4f5f3";c.fillRect(0,0,w,h);c.strokeStyle="#1d1d1d";c.lineWidth=4;c.beginPath();c.moveTo(40,40);c.lineTo(40,470);c.lineTo(480,470);c.stroke();
+    c.lineWidth=5;c.strokeStyle="#3c6f51";c.beginPath();[[40,120],[160,330],[280,420],[400,300],[480,140]].forEach(([a,b],k)=>k?c.lineTo(a,b):c.moveTo(a,b));c.stroke();
+    c.fillStyle="#1d1d1d";[[110,250],[210,300],[330,330],[350,240],[430,250],[250,200]].forEach(([a,b])=>{c.beginPath();c.arc(a,b,9,0,6.3);c.fill();});
+    c.fillStyle="#3c6f51";c.beginPath();c.arc(280,420,13,0,6.3);c.fill();c.font="30px sans-serif";c.fillStyle="#1d1d1d";c.fillText("energy above hull",110,30);})}));
+  hull.position.set(.75,.73,-.6); hull.rotation.y=-.35; hull.translateZ(.025); g.add(hull); }
+// 3 AI predictions: a small neural network over a chip, with error bars on the outputs
+{ const g=plinth(3);
+  const chip=solid(box(1.1,.12,1.1),C.dark); chip.position.y=.18; g.add(chip);
+  for(let k=0;k<8;k++) for(const s of [-1,1]){ const p=solid(box(.06,.04,.12),C.metal,{edges:false}); p.position.set(-.45+k*.13,.2,s*.6); g.add(p); }
+  const layers=[[-.9,4],[0,5],[.9,3]], nodes=[];
+  layers.forEach(([x,n])=>{ for(let k=0;k<n;k++){ const s=sphere(.11,n===3?C.g:C.g3); s.position.set(x,1.25+(k-(n-1)/2)*.32,0); g.add(s); nodes.push(s); } const pin=solid(box(.02,.5,.02),C.metal,{edges:false}); pin.position.set(x,.3,0); g.add(pin); });
+  const pts=[]; for(let i=0;i<4;i++)for(let j=4;j<9;j++)pts.push(nodes[i].position,nodes[j].position); for(let i=4;i<9;i++)for(let j=9;j<12;j++)pts.push(nodes[i].position,nodes[j].position);
+  g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x6b706d})));
+  nodes.slice(9).forEach(nd=>{ const y=nd.position.y; g.add(line([[1.15,y-.12,0],[1.15,y+.12,0],[1.1,y-.12,0],[1.2,y-.12,0],[1.1,y+.12,0],[1.2,y+.12,0]])); }); }
+// 4 score & rank: bars with uncertainty whiskers, and a balance for trade-offs
+{ const g=plinth(4);
+  g.add(line([[-1.2,.19,-.6],[-1.2,1.9,-.6],[-1.2,.19,-.6],[1.2,.19,-.6]]));
+  [.97,.94,.89,.85,.8,.71].forEach((val,k)=>{ const h=(val-.6)*4, b=solid(box(.28,h,.5),k===0?C.g:C.pl2); b.position.set(-.95+k*.38,.18,-.25); g.add(b);
+    const e=(.05+k*.02)*4, y=.18+h, x=b.position.x; g.add(line([[x,y-e,-.25],[x,y+e,-.25],[x-.07,y+e,-.25],[x+.07,y+e,-.25],[x-.07,y-e,-.25],[x+.07,y-e,-.25]])); });
+  const beam=solid(box(1.0,.05,.12),C.metal); beam.position.set(.55,.62,.75); beam.rotation.z=.12; g.add(beam);
+  const fulcrum=solid(new THREE.ConeGeometry(.12,.42,3).translate(0,.21,0),C.mid); fulcrum.position.set(.55,.18,.75); g.add(fulcrum);
+  const w1=solid(box(.2,.2,.2),C.g); w1.position.set(.12,.6,.75); g.add(w1); const w2=solid(box(.16,.16,.16),C.pl2); w2.position.set(.98,.72,.75); g.add(w2); }
+// 5 shortlist & report: stacked pages listing real demo results, three sample vials
+{ const g=plinth(5);
+  for(let k=0;k<3;k++){ const s=solid(box(1.3,.03,1.7),C.sr); s.position.set(-.15+k*.05,.19+k*.035,-.05+k*.04); s.rotation.y=.08-k*.06; g.add(s); }
+  const pg=new THREE.Mesh(new THREE.PlaneGeometry(1.28,1.68),new THREE.MeshBasicMaterial({map:tex((c,w,h)=>{c.fillStyle="#f6f7f5";c.fillRect(0,0,w,h);c.fillStyle="#1d1d1d";c.font="bold 44px sans-serif";c.fillText("SHORTLIST",30,70);c.font="25px monospace";
+    [["1","Fe2O3","mp-19770","0.97"],["2","FeHO2","mp-605437","0.94"],["3","Fe3O4","mp-19306","0.89"],["4","MnO2","mp-510408","0.85"],["5","Ca2MnO4","mp-19050","0.83"]].forEach((r,k)=>{c.fillStyle=k===0?"#3c6f51":"#1d1d1d";c.fillText(r[0]+"  "+r[1].padEnd(8)+r[2].padEnd(10)+r[3],30,140+k*58);});
+    c.strokeStyle="#9aa39d";c.lineWidth=2;for(let k=0;k<5;k++){c.beginPath();c.moveTo(30,152+k*58);c.lineTo(w-30,152+k*58);c.stroke();}
+    c.fillStyle="#1d1d1d";c.font="bold 30px sans-serif";c.fillText("NEXT EXPERIMENTS: 10",30,500);},512,640)}));
+  pg.rotation.x=-Math.PI/2; pg.rotation.z=-.04; pg.position.set(-.05,.282,.03); g.add(pg);
+  for(let k=0;k<3;k++){ const vl=solid(cyl(.09,.42,12),C.sr,{angle:40}); vl.position.set(.95,.18,-.5+k*.3); g.add(vl); const cp=solid(cyl(.1,.08,12),k===0?C.g:C.dark,{angle:40}); cp.position.set(.95,.6,-.5+k*.3); g.add(cp); } }
+// arrows between plinths with shrinking stacks of candidate cubes
+const COUNTS=["400 candidates","399 valid","399 checked","with predictions","10 to test"], CUBES=[6,5,5,4,2];
+for(let i=0;i<5;i++){ const x0=(i-2.5)*GAP+1.55, x1=(i-1.5)*GAP-1.55;
+  const shaft=solid(box(x1-x0-.35,.04,.12),C.dark,{edges:false}); shaft.position.set((x0+x1)/2-.17,.05,0); sceneF.add(shaft);
+  const head=solid(new THREE.ConeGeometry(.2,.4,3).rotateZ(-Math.PI/2),C.dark,{edges:false}); head.position.set(x1-.2,.09,0); sceneF.add(head);
+  for(let k=0;k<CUBES[i];k++){ const c=solid(box(.13,.13,.13),i===4?C.g:C.g3); c.position.set(x0+.15+k*.16,.07,.32); sceneF.add(c); } }
+
+const camF=new THREE.OrthographicCamera(-1,1,1,-1,.1,200); camF.position.set(1.6,11,24); camF.lookAt(0,.6,0);
+const rF=new THREE.WebGLRenderer({canvas:$("cF"),antialias:true,alpha:true}); rF.setPixelRatio(Math.min(devicePixelRatio,2));
+const ctlF=new THREE.OrbitControls(camF,$("cF")); ctlF.enableZoom=false; ctlF.enablePan=false; ctlF.enableDamping=true; ctlF.target.set(0,.6,0); ctlF.minPolarAngle=.6; ctlF.maxPolarAngle=1.35;
+const bb=new THREE.Box3(), cv=new THREE.Vector3();
+function orthoFit(cam,objs,W,H,pad){
+  bb.makeEmpty(); for(const o of objs) bb.expandByObject(o); cam.updateMatrixWorld(); let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  for(let i=0;i<8;i++){ cv.set(i&1?bb.max.x:bb.min.x,i&2?bb.max.y:bb.min.y,i&4?bb.max.z:bb.min.z).applyMatrix4(cam.matrixWorldInverse); x0=Math.min(x0,cv.x);x1=Math.max(x1,cv.x);y0=Math.min(y0,cv.y);y1=Math.max(y1,cv.y); }
+  let w=(x1-x0)*pad, h=(y1-y0)*pad; if(!(w>0&&h>0)) return; const cx=(x0+x1)/2, cy=(y0+y1)/2; if(w/h<W/H) w=h*W/H; else h=w*H/W;
+  cam.left=cx-w/2; cam.right=cx+w/2; cam.top=cy+h/2; cam.bottom=cy-h/2; cam.updateProjectionMatrix();
 }
 
-// callouts with leader lines
-const calls=$("calls");
-calls.innerHTML = STAGES.map((s,i)=>`<div class="call ${i%2?'r':'l'}" data-i="${i}" role="button" tabindex="0"><span class="cname">${s.n}</span><span class="cdesc">${s.d}</span></div><div class="pin" data-i="${i}" role="button" tabindex="0" aria-label="${s.n}">${i+1}</div>`).join("");
-calls.addEventListener("click", e=>{ const c=e.target.closest("[data-i]"); if(c) choose(+c.dataset.i,true); });
-calls.addEventListener("keydown", e=>{ if((e.key==="Enter"||e.key===" ")){ const c=e.target.closest("[data-i]"); if(c){ e.preventDefault(); choose(+c.dataset.i,true); } } });
-const callEls=[...calls.querySelectorAll(".call")], pinEls=[...calls.querySelectorAll(".pin")];
+// ---------- Detail A ----------
+const sceneX=new THREE.Scene(); sceneX.add(new THREE.AmbientLight(0xffffff,.6)); const dx=new THREE.DirectionalLight(0xffffff,.55); dx.position.set(4,8,6); sceneX.add(dx);
+const L=1.0, blk=perovskite(2,L); sceneX.add(blk);
+const camX=new THREE.OrthographicCamera(-1,1,1,-1,.1,100); camX.position.set(5.5,3.6,6.5); camX.lookAt(0,0,0);
+const rX=new THREE.WebGLRenderer({canvas:$("cX"),antialias:true,alpha:true}); rX.setPixelRatio(Math.min(devicePixelRatio,2));
+const ctlX=new THREE.OrbitControls(camX,$("cX")); ctlX.enableZoom=false; ctlX.enablePan=false; ctlX.enableDamping=true; ctlX.autoRotate=!matchMedia("(prefers-reduced-motion: reduce)").matches; ctlX.autoRotateSpeed=.8;
+
+// ---------- labels ----------
+let step=0; const STEP_ST=[[0],[1],[2],[3],[4,5]];
+const NAMES=["Data\nsources","Clean &\ncheck","Structure &\nstability","AI\npredictions","Score &\nrank","Shortlist\n& report"];
 const v=new THREE.Vector3();
-function placeCallouts(W,H){
-  const wide=W>=640, rows=[];
-  for(let i=0;i<9;i++){
-    const g=modules[i]; const reach = i===8?.3:1.25;
-    const side = i===8 ? 1 : (i%2?1:-1);
-    v.set(side*reach,0,0); g.localToWorld(v); v.project(camera);
-    const ax=(v.x+1)/2*W, ay=(1-v.y)/2*H;
-    pinEls[i].style.left=ax+"px"; pinEls[i].style.top=ay+"px";
-    rows.push({i,ax,ay,side});
-  }
-  if(!wide){ $("lines").innerHTML=""; return; }
-  let svg="";
-  for(const side of [-1,1]){
-    const list=rows.filter(r=>r.side===side).sort((a,b)=>a.ay-b.ay); let last=-1e9;
-    for(const r of list){ let y=Math.max(r.ay,last+46); y=Math.min(y,H-90); last=y;
-      const el=callEls[r.i], lx= side<0 ? 6 : W-196;
-      el.style.left=lx+"px"; el.style.top=(y-16)+"px"; el.style.width="190px";
-      const ex= side<0 ? lx+194 : lx-6;
-      const on=r.i===sel, col= on ? css("--ember") : css("--edge");
-      svg+=`<polyline points="${ex},${y} ${ex+(side<0?18:-18)},${y} ${r.ax},${r.ay}" fill="none" stroke="${col}" stroke-width="${on?1.6:1}" opacity="${on?1:.45}"/><circle cx="${r.ax}" cy="${r.ay}" r="${on?4:3}" fill="${col}"/>`;
-    }
-  }
-  $("lines").innerHTML=svg;
+function proj(cam,obj,at,W,H){ v.set(...at); obj.localToWorld(v); v.project(cam); return [(v.x+1)/2*W,(1-v.y)/2*H]; }
+function labels(W,H){
+  let svg="", html="";
+  stations.forEach((g,i)=>{ const up=i%2===0, on=STEP_ST[step].includes(i);
+    const [ax,ay]=proj(camF,g,up?[0,2.0,0]:[0,.1,1.3],W,H), lx=ax+(up?-30:30), ly=up?Math.max(34,ay-70):Math.min(H-44,ay+60);
+    svg+=`<path d="M${lx},${up?ly+30:ly-6} L${ax},${ay}" stroke="#1d1d1d" stroke-width="${on?1.8:1.2}" fill="none"/>`;
+    html+=`<div class="lab${on?" on":""}" style="left:${lx}px;top:${up?ly-14:ly}px;transform:rotate(${[-4,3,-3,5,-5,4][i]}deg)">${NAMES[i]}</div>`; });
+  for(let i=0;i<5;i++){ const xm=((i-2.5)*GAP+(i-1.5)*GAP)/2; v.set(xm,.1,-.6).project(camF); html+=`<div class="cnt" style="left:${(v.x+1)/2*W}px;top:${(1-v.y)/2*H-16}px">${COUNTS[i]}</div>`; }
+  const [mx,my]=proj(camF,stations[2].userData.crystal,[.5,.5,0],W,H); html+=`<div class="mark" style="left:${mx+28}px;top:${my-28}px">A</div>`;
+  svg+=`<path d="M${mx+16},${my-16} L${mx},${my}" stroke="#1d1d1d" stroke-width="1.2"/>`;
+  $("sF").innerHTML=svg; $("lF").innerHTML=html;
+}
+function dimension(W,H){
+  const g=blk.children[0], p0=new THREE.Vector3(0,0,2*L), p1=new THREE.Vector3(L,0,2*L), off=new THREE.Vector3(0,-.45,.45);
+  const S=q=>{ const w=q.clone(); g.localToWorld(w); w.project(camX); return [(w.x+1)/2*W,(1-w.y)/2*H]; };
+  const [ax,ay]=S(p0.clone().add(off)),[bx2,by]=S(p1.clone().add(off)),[e0x,e0y]=S(p0),[e1x,e1y]=S(p1);
+  const ang=Math.atan2(by-ay,bx2-ax), t=8, arr=(x,y,d)=>`M${x},${y} L${x+d*t*Math.cos(ang+.45)},${y+d*t*Math.sin(ang+.45)} M${x},${y} L${x+d*t*Math.cos(ang-.45)},${y+d*t*Math.sin(ang-.45)}`;
+  $("sX").innerHTML=`<path d="M${e0x},${e0y} L${ax},${ay} M${e1x},${e1y} L${bx2},${by}" stroke="#6b706d" stroke-dasharray="3 3" fill="none"/><path d="M${ax},${ay} L${bx2},${by} ${arr(ax,ay,1)} ${arr(bx2,by,-1)}" stroke="#1d1d1d" stroke-width="1.4" fill="none"/>`;
+  $("lX").innerHTML=`<div class="lab" style="left:${(ax+bx2)/2}px;top:${(ay+by)/2+8}px;width:130px;margin-left:-65px;text-transform:none">a = 3.913 Å</div>`;
 }
 
-// picking
-const ray=new THREE.Raycaster(), mouse=new THREE.Vector2(); let down=null;
-cv.addEventListener("pointerdown", e=>{ down=[e.clientX,e.clientY]; });
-cv.addEventListener("pointerup", e=>{
-  if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5) return;
-  const r=cv.getBoundingClientRect(); mouse.set((e.clientX-r.left)/r.width*2-1, -(e.clientY-r.top)/r.height*2+1);
-  ray.setFromCamera(mouse,camera);
-  const hit=ray.intersectObjects(modules,true)[0];
-  if(hit){ let o=hit.object; while(o&&!(o.userData&&o.userData.i!==undefined&&modules.includes(o))) o=o.parent; if(o) choose(o.userData.i,true); }
-});
-
-// size
-let W=1,H=1;
-const ro=new ResizeObserver(()=>{ W=fig.clientWidth; H=fig.clientHeight; renderer.setSize(W,H,false); camera.aspect=W/H; camera.updateProjectionMatrix(); });
-cv.addEventListener("wheel", e=>{ e.preventDefault(); userZoom=Math.min(1.6,Math.max(.6,userZoom*(1+e.deltaY*.001))); },{passive:false});
-ro.observe(fig);
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{ readColors(); restyle(); });
-new MutationObserver(()=>{ readColors(); restyle(); }).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
-
-// loop
-let prev=performance.now(); lastSwitch=prev;
-function frame(now){
-  const dt=Math.min((now-prev)/1000,.05); prev=now;
-  if(touring && now-lastSwitch>4200){ lastSwitch=now; sel=(sel+1)%STAGES.length; panel(); restyle(); }
-  layout();
-  if(!reduce){
-    stepFlow(dt);
-    modules[2].userData.spin.rotation.y+=dt*.5; modules[2].userData.spin.rotation.x=.45;
-    modules[3].userData.nodes.forEach((n,k)=>{ n.material.emissiveIntensity=.5+.5*Math.sin(now/300+k); });
-    modules[7].userData.out.forEach((c,k)=>{ c.rotation.y+=dt; c.position.y=.25+.04*Math.sin(now/500+k); });
-  } else if(!frame.static){ frame.static=true; flow.forEach((p,k)=>{ p.m.visible=k<14; const s=k%8; p.m.position.set(Math.cos(k)*.6,centers[s]+.5,Math.sin(k)*.6); }); modules[2].userData.spin.rotation.set(.45,.6,0); }
-  camera.position.setLength(camera.position.length()+(fitDist*userZoom-camera.position.length())*.15);
-  controls.update(); renderer.render(scene,camera); placeCallouts(W,H);
+function select(i){ step=i; document.querySelectorAll("#tl li").forEach(li=>li.classList.toggle("on",+li.dataset.i===i));
+  stations.forEach((g,k)=>g.userData.plinth.material.color.copy(STEP_ST[i].includes(k)?C.hi:C.pl)); }
+$("tl").addEventListener("click",e=>{const li=e.target.closest("li"); if(li) select(+li.dataset.i);});
+$("tl").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const li=e.target.closest("li"); if(li){e.preventDefault(); select(+li.dataset.i);}}});
+let FW=1,FH=1,XW=1,XH=1;
+const ro=new ResizeObserver(()=>{ FW=$("vF").clientWidth; FH=$("vF").clientHeight; XW=$("vX").clientWidth; XH=$("vX").clientHeight; rF.setSize(FW,FH,false); rX.setSize(XW,XH,false); });
+ro.observe($("vF")); ro.observe($("vX"));
+function frame(){
+  ctlF.update(); ctlX.update();
+  orthoFit(camF,stations,FW,FH,1.1); orthoFit(camX,[blk],XW,XH,1.75);
+  rF.render(sceneF,camF); rX.render(sceneX,camX); labels(FW,FH); dimension(XW,XH);
   requestAnimationFrame(frame);
 }
-panel(); restyle(); layout(); requestAnimationFrame(frame);
+select(0); requestAnimationFrame(frame);
 })();
 </script>
 </body>

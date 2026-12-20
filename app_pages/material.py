@@ -98,6 +98,7 @@ if tab == "Structure":
         left, right = st.columns([3, 1])
         with right:
             style = st.segmented_control("Style", ["ball-stick", "spacefill", "stick"], default="ball-stick")
+            pal = st.segmented_control("Atom colours", ["Kiln", "Standard (CPK)"], default="Kiln", help="Kiln greens for presentation; standard CPK colours for chemists.")
             n = st.select_slider("Supercell", ["1×1×1", "2×1×1", "2×2×1", "2×2×2", "3×3×3"], value="1×1×1")
             sc_tuple = tuple(int(x) for x in n.split("×"))
             show_bonds = st.toggle("Bonds", True, help="Drawn where d ≤ 1.15 × (r_cov,i + r_cov,j).")
@@ -110,7 +111,7 @@ if tab == "Structure":
             if n_atoms > 4000:
                 st.warning(f"{n_atoms} atoms is too many to render interactively; choose a smaller supercell.", icon=":material/warning:")
             else:
-                scene = build_scene(s, sc_tuple, show_bonds=show_bonds, show_cell=show_cell, boundary_images=images)
+                scene = build_scene(s, sc_tuple, show_bonds=show_bonds, show_cell=show_cell, boundary_images=images, palette="jmol" if pal == "Standard (CPK)" else "kiln")
                 st.iframe(viewer_html(scene, style=style or "ball-stick", labels=labels, spin=spin, height=540), height=550)
                 st.caption(f"Rendered from the record's lattice and fractional coordinates: {len(s)} sites per cell, {len([a for a in scene['atoms'] if not a['image']])} atoms drawn + {len([a for a in scene['atoms'] if a['image']])} periodic images, {len(scene['bonds'])} bonds. Click an atom to inspect it.")
         sym = symmetry_summary(s)
@@ -131,7 +132,7 @@ if tab == "Structure":
         with st.container(border=True):
             st.markdown("###### Simulated powder XRD (Cu Kα) — for comparison with measured patterns")
             pat = xrd_pattern(s)
-            fig = go.Figure(go.Bar(x=pat.x, y=pat.y, width=0.25, marker_color="#D9703F",
+            fig = go.Figure(go.Bar(x=pat.x, y=pat.y, width=0.25, marker_color="#2F7D55",
                                    hovertext=[", ".join(f"({''.join(str(i) for i in h['hkl'])})" for h in hk) for hk in pat.hkls], hovertemplate="2θ %{x:.2f}°<br>I %{y:.1f}<br>%{hovertext}<extra></extra>"))
             fig.update_layout(height=260, xaxis_title="2θ (°)", yaxis_title="Intensity (norm.)", margin={"l": 10, "r": 10, "t": 10, "b": 10})
             st.plotly_chart(fig, key="xrd", alt="Simulated XRD pattern")

@@ -93,3 +93,13 @@ The composition-only hull model is weak (R² 0.56), which matches Bartel et al. 
 4. **FastAPI service and job queue** for 10k–100k-candidate batch screening from generative models.
 5. **Closed-loop active learning:** ingest experimental outcomes into project data, then update a GP/ensemble surrogate over Kiln scores.
 6. **HSE/GW-corrected band gaps** via an experimental-gap model (Zhuo et al. 2018 data).
+
+## 2026-12-19 · Light theme, demo video, explainer
+
+- **Light white/green theme** for the app (`.streamlit/config.toml`, Inter + JetBrains Mono); hard-coded dark/orange colours in Analyze, Intelligence, Material profile and the 3D viewer replaced with greens.
+- **3D viewer palette option**: "Kiln" greens (metals dark, anions light) by default, standard CPK colours one click away.
+- **Bug fixes found while recording the demo**:
+  - *Interpret request* was disabled until Streamlit committed the text box on blur, so the first click after typing was swallowed. The button is now always enabled and asks for a description if the box is empty.
+  - The Discover page is the default page, so Streamlit serves it at `/`; `/discover` shows "Page not found". Links inside the app were unaffected; the demo recorder uses `/`.
+- **Walkthrough video tooling** (`scripts/demo/`): `record.py` drives the live app with Playwright and the local Chrome to capture frames of each step; `compose.py` adds macOS `say` narration, code panels rendered from the real source files and chapter UI, and encodes a 1080p MP4 (imageio-ffmpeg). `docs/demo/index.html` is the player page. The rendered MP4 lives in `data/demo/` (git-ignored).
+- **Explainer** (`docs/explainer/index.html`) reworked into a software data-flow board with a "Detail A" SrTiO₃ perovskite (mp-5229) close-up.

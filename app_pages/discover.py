@@ -32,7 +32,10 @@ with st.container(border=True):
         st.session_state["_last_example"] = picked
     objective = st.text_area("Research objective", key="objective", height=96, placeholder="e.g. Find stable, earth-abundant OER catalysts for alkaline electrolysis…")
     row = st.container(horizontal=True, vertical_alignment="center")
-    if row.button("Interpret request", type="primary", icon=":material/auto_awesome:", disabled=not (objective or "").strip()):
+    if row.button("Interpret request", type="primary", icon=":material/auto_awesome:"):
+        if not (objective or "").strip():
+            st.warning("Describe the materials problem first, or pick an example above.", icon=":material/edit:")
+            st.stop()
         spec, warnings = parse_request(objective)
         st.session_state["spec"] = spec
         st.session_state["spec_warnings"] = warnings

@@ -36,8 +36,20 @@ JMOL_COLORS = {
 THREEDMOL_URL = "https://cdn.jsdelivr.net/npm/3dmol@2.4.2/build/3Dmol-min.js"
 
 
-def element_color(symbol: str) -> str:
-    return JMOL_COLORS.get(symbol, "#FF1493")
+KILN_METALS = ["#1F5A3B", "#2F7D55", "#4E9C6F"]
+KILN_ANIONS = {"O": "#A8D5B8", "S": "#C9D8CE", "Se": "#C9D8CE", "N": "#7FB896", "F": "#E4EFE7", "Cl": "#D4E6DA", "Br": "#BFD3C6", "I": "#B2C7BA", "H": "#FFFFFF"}
+
+
+def element_color(symbol: str, palette: str = "kiln") -> str:
+    """Kiln palette: light greens for anions, dark greens for metals (cycled
+    by atomic number so neighbouring metals differ). "jmol" gives standard CPK colours."""
+    if palette == "jmol":
+        return JMOL_COLORS.get(symbol, "#FF1493")
+    if symbol in KILN_ANIONS:
+        return KILN_ANIONS[symbol]
+    from pymatgen.core import Element
+
+    return KILN_METALS[Element(symbol).Z % 3]
 
 
 def build_scene(
@@ -47,6 +59,7 @@ def build_scene(
     show_cell: bool = True,
     boundary_images: bool = True,
     bond_scale: float = 1.15,
+    palette: str = "kiln",
 ) -> dict:
     atoms = display_atoms(structure, supercell, boundary_images=boundary_images)
     bonds = display_bonds(atoms, scale=bond_scale) if show_bonds else []
@@ -58,7 +71,7 @@ def build_scene(
                 "frac": [round(v, 4) for v in a.frac],
                 "site": a.site_index,
                 "image": a.image,
-                "color": element_color(a.element),
+                "color": element_color(a.element, palette),
                 "r": round(covalent_radius(a.element), 3),
             }
             for a in atoms
@@ -68,13 +81,13 @@ def build_scene(
     }
 
 
-def viewer_html(scene: dict, style: str = "ball-stick", labels: bool = False, height: int = 520, background: str = "#0d1014", spin: bool = False) -> str:
+def viewer_html(scene: dict, style: str = "ball-stick", labels: bool = False, height: int = 520, background: str = "#ffffff", spin: bool = False) -> str:
     payload = json.dumps(scene)
     return f"""
-<div id="wrap" style="position:relative;width:100%;height:{height}px;border:1px solid #232a31;border-radius:8px;overflow:hidden;background:{background}">
+<div id="wrap" style="position:relative;width:100%;height:{height}px;border:1px solid #dce6df;border-radius:8px;overflow:hidden;background:{background}">
   <div id="viewer" style="width:100%;height:100%;position:relative"></div>
-  <div id="info" style="position:absolute;left:10px;bottom:10px;font:12px/1.45 'JetBrains Mono',ui-monospace,monospace;color:#d8dde3;background:rgba(13,16,20,.86);border:1px solid #2b333c;border-radius:6px;padding:6px 9px;pointer-events:none;max-width:70%">Click an atom to inspect it</div>
-  <div id="err" style="display:none;position:absolute;inset:0;color:#e7835a;font:13px sans-serif;padding:20px">3D viewer could not load (3Dmol.js unavailable). The structure tables below remain accurate.</div>
+  <div id="info" style="position:absolute;left:10px;bottom:10px;font:12px/1.45 'JetBrains Mono',ui-monospace,monospace;color:#17241c;background:rgba(255,255,255,.92);border:1px solid #dce6df;border-radius:6px;padding:6px 9px;pointer-events:none;max-width:70%">Click an atom to inspect it</div>
+  <div id="err" style="display:none;position:absolute;inset:0;color:#c0392b;font:13px sans-serif;padding:20px">3D viewer could not load (3Dmol.js unavailable). The structure tables below remain accurate.</div>
 </div>
 <script src="{THREEDMOL_URL}"></script>
 <script>
@@ -94,9 +107,9 @@ def viewer_html(scene: dict, style: str = "ball-stick", labels: bool = False, he
     else if (style === 'stick') viewer.setStyle(sel, {{stick: {{radius: 0.12, color: a.color, opacity: op}}, sphere: {{radius: 0.18, color: a.color, opacity: op}}}});
     else viewer.setStyle(sel, {{sphere: {{radius: Math.max(0.22, a.r * 0.42), color: a.color, opacity: op}}, stick: {{radius: 0.09, color: a.color, opacity: op}}}});
   }});
-  scene.cell.forEach(e => viewer.addCylinder({{start: {{x:e[0][0],y:e[0][1],z:e[0][2]}}, end: {{x:e[1][0],y:e[1][1],z:e[1][2]}}, radius: 0.025, color: '#8a96a3', fromCap: 1, toCap: 1}}));
+  scene.cell.forEach(e => viewer.addCylinder({{start: {{x:e[0][0],y:e[0][1],z:e[0][2]}}, end: {{x:e[1][0],y:e[1][1],z:e[1][2]}}, radius: 0.025, color: '#7a867e', fromCap: 1, toCap: 1}}));
   if ({str(labels).lower()}) {{
-    scene.atoms.forEach((a) => {{ if (!a.image) viewer.addLabel(a.elem + a.site, {{position: {{x:a.x,y:a.y,z:a.z}}, fontSize: 10, fontColor: '#e8ecef', backgroundColor: '#11161b', backgroundOpacity: 0.7, borderThickness: 0, inFront: true}}); }});
+    scene.atoms.forEach((a) => {{ if (!a.image) viewer.addLabel(a.elem + a.site, {{position: {{x:a.x,y:a.y,z:a.z}}, fontSize: 10, fontColor: '#17241c', backgroundColor: '#ffffff', backgroundOpacity: 0.7, borderThickness: 0, inFront: true}}); }});
   }}
   const info = document.getElementById('info');
   viewer.setClickable({{}}, true, function(atom) {{
