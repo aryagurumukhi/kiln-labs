@@ -53,6 +53,9 @@ head = st.container(horizontal=True, vertical_alignment="bottom")
 head.title(m.formula, anchor=False)
 tags = [m.spacegroup_symbol, m.crystal_system, f"{len(m.experimental_refs)} ICSD matches" if m.experimental_refs else None]
 head.caption(" · ".join(t for t in [m.source_id, *tags] if t))
+if m.source == "kiln":
+    head.badge("New · designed by Kiln · predicted", icon=":material/auto_awesome:", color="green")
+    st.caption(str(m.value("design_origin") or ""))
 if m.source_url:
     head.link_button("Source", m.source_url, icon=":material/open_in_new:", type="tertiary")
 for issue in m.issues:

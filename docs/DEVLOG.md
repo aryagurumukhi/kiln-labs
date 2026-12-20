@@ -109,3 +109,9 @@ The composition-only hull model is weak (R² 0.56), which matches Bartel et al. 
 - Structure viewer rebuilt on three.js: PBR spheres, soft contact shadows, studio lighting, controls tucked into a View popover; crystallography moved to an expander.
 - Material page header cut to one metrics row; Analyze shows 8 core ranking columns (rest behind "Show every criterion", filters in a popover); Discover workflow editor and uploads collapsed.
 - Walkthrough: CAD-style client scene with the brief (`scripts/demo/client_scene.html`), original synthesised ambient score with click ticks (`scripts/demo/music.py`), one-family Helvetica Neue cards, 62 s total.
+
+## 2026-12-19 · Generative design step
+- `kiln/design/`: proposes new crystals from a run's leaders by charge-preserving cation substitution (Hautier et al. 2011 substitution probabilities), matches every proposal against Materials Project (matches are reported as rediscoveries), then tests the rest with the engine's own CHGNet relaxation, M3GNet energy, model-consistent hull, feasibility, gates and scoring.
+- New **Design** page; designed records are `kiln:kd-…`, flagged "New · designed by Kiln · predicted" on the profile and as an origin column in Analyze.
+- First run on the OER brief: 26 proposed, 14 already known, 12 tested, 7 pass; best is Mn5CoO8 (Co on half the Mn²⁺ sites of hausmannite), predicted on the hull. Hypothetical until DFT and synthesis.
+- Walkthrough re-cut around invention (72 s).

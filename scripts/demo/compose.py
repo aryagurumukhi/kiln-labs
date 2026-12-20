@@ -47,16 +47,17 @@ SANS_R = lambda s: ImageFont.truetype(HN, s, index=0)
 CARDS = {
     "intro": None,
     "problem": ("A company", [("brings us a problem.", False)]),
-    "search": ("We search", [("real materials.", False)]),
-    "rank": ("Every candidate,", [("ranked and explained.", False)]),
-    "atom": ("Down to", [("the atom.", False)]),
-    "plan": ("Then we plan", [("the experiments.", False)]),
+    "search": ("We start from", [("everything known.", False)]),
+    "rank": ("The best of it,", [("ranked.", False)]),
+    "design": ("Then we invent", [("what doesn't exist yet.", False)]),
+    "atom": ("A new material,", [("down to the atom.", False)]),
+    "plan": ("Then we plan", [("how to make it.", False)]),
     "report": ("And hand over", [("the report.", False)]),
     "end": ("Describe your needs", [("we ", False), ("build", True), (" the material", False)]),
 }
 SEQUENCE = [("card", "intro", 2.0), ("card", "problem", 2.4), ("client", "client", 6.0), ("rec", "01_describe"), ("card", "search", 2.0), ("rec", "02_search"),
-            ("card", "rank", 2.2), ("rec", "03_rank"), ("card", "atom", 2.0), ("rec", "04_atom"), ("card", "plan", 2.2), ("rec", "05_plan"),
-            ("card", "report", 2.0), ("rec", "06_report"), ("card", "end", 3.4)]
+            ("card", "rank", 1.8), ("rec", "03_rank"), ("card", "design", 2.6), ("rec", "04_design"), ("card", "atom", 2.0), ("rec", "04_atom"),
+            ("card", "plan", 2.0), ("rec", "05_plan"), ("card", "report", 1.8), ("rec", "06_report"), ("card", "end", 3.4)]
 
 
 # ---------------------------------------------------------------- cards

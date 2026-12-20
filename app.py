@@ -9,6 +9,7 @@ pages = {
     "Workspace": [
         st.Page("app_pages/discover.py", title="Discover", icon=":material/travel_explore:", url_path="discover", default=True),
         st.Page("app_pages/analyze.py", title="Analyze", icon=":material/leaderboard:", url_path="analyze"),
+        st.Page("app_pages/design.py", title="Design", icon=":material/auto_awesome:", url_path="design"),
         st.Page("app_pages/assistant.py", title="Research assistant", icon=":material/forum:", url_path="assistant"),
     ],
     "Data": [

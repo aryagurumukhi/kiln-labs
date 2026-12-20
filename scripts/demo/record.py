@@ -122,20 +122,28 @@ def main(out: Path) -> None:
         page.get_by_text("Open full analysis").scroll_into_view_if_needed(); page.mouse.wheel(0, -360); page.wait_for_timeout(500)
         r.move(1050, 420); r.hold(1.3)
 
-        # 3 · ranked and explained
+        # 3 · everything known, ranked
         r.start("03_rank")
-        r.click(page.get_by_text("Open full analysis")); settle(page, 2200); r.hold(.7)
-        grid = page.locator("[data-testid='stDataFrame']").first.bounding_box()
-        r.click_at(grid["x"] + 18, grid["y"] + 52); settle(page, 1200); r.hold(.4)
-        r.move(grid["x"] + 420, grid["y"] + 300); r.scroll(560, 10); r.hold(1.1)
-        r.scroll(-560, 6)
-        r.click(seg(page, "Trade-offs")); settle(page, 1500); r.move(980, 520); r.hold(1.3)
+        r.click(page.get_by_text("Open full analysis")); settle(page, 2200); r.hold(.6)
+        r.move(1000, 520); r.hold(.6)
+        r.click(seg(page, "Trade-offs")); settle(page, 1500); r.move(980, 520); r.hold(1.1)
 
-        # 4 · down to the atom
-        r.start("04_atom")
-        r.click(seg(page, "Ranking")); settle(page, 1200)
+        # 4 · invent what does not exist yet
+        r.start("04_design")
+        r.click(nav(page, "Design")); settle(page, 2000); r.hold(.5)
+        r.click(page.get_by_role("button", name="Design new materials"))
+        t0 = time.time()
+        while time.time() - t0 < 400 and not page.get_by_text("Structures proposed").count():
+            r.snap(1); page.wait_for_timeout(1000)   # time-lapse: ~1 s of work per frame
+        settle(page, 3000); r.hold(.8)
+        r.move(560, 300); r.hold(.8)                 # proposed / known / tested / pass
         grid = page.locator("[data-testid='stDataFrame']").first.bounding_box()
-        r.click_at(grid["x"] + 18, grid["y"] + 52); settle(page, 1200)
+        r.move(grid["x"] + 120, grid["y"] + 52); r.hold(.6)
+        r.move(grid["x"] + 120, grid["y"] + 230); r.hold(.5)
+        r.move(700, 760); r.hold(1.2)                # the best new material, in 3D
+
+        # 5 · the new material, down to the atom
+        r.start("04_atom")
         r.click(page.get_by_role("button", name="Open profile")); settle(page, 3000)
         r.click(seg(page, "2×2×1")); settle(page, 3500); r.hold(.5)
         fr = page.locator("iframe").first.bounding_box()
@@ -162,7 +170,7 @@ def main(out: Path) -> None:
         r.move(980, 620); r.scroll(420, 8); r.hold(.8)
         r.click(nav(page, "Analyze")); settle(page, 2500)
         r.click(seg(page, "Export")); settle(page, 1800); r.hold(.6)
-        r.move(1000, 640); r.scroll(900, 14); r.hold(1.4)
+        r.move(1000, 640); r.scroll(700, 12); r.hold(1.0)
         r.flush()
         browser.close()
 

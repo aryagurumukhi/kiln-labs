@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from dataclasses import replace
 
+import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
@@ -31,6 +32,9 @@ if view == "Ranking":
     if pareto_only:
         view_df = view_df[view_df["pareto_front"] == 0]
     show = ["rank", "formula", "uid", "score", "score_p05", "score_p95", "confidence", "feasibility"]
+    if (view_df["source"] == "kiln").any():
+        view_df = view_df.assign(origin=np.where(view_df["source"] == "kiln", "New · designed", "Known"))
+        show.insert(2, "origin")
     if detail:
         show += ["spacegroup", "coverage", "p_top_k", "weight_robustness", "pareto_front"] + [c for c in view_df.columns if c.startswith("cat:")] + [f"d:{c.id}" for c in run.criteria]
     colcfg = {
