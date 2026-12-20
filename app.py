@@ -20,8 +20,9 @@ pages = {
 }
 nav = st.navigation(pages, position="sidebar")
 
+st.logo("assets/kiln-wordmark.png", size="large")
+
 with st.sidebar:
-    st.markdown("### :material/local_fire_department: Kiln Labs")
     st.caption("Validation and intelligence layer for computational materials discovery.")
     run = st.session_state.get("run")
     if run is not None:
