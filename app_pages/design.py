@@ -9,12 +9,14 @@ from pymatgen.io.cif import CifWriter
 from kiln.design import design_into_run
 from kiln.design.generate import DEFAULT_SUBSTITUENTS
 from kiln.ui.common import open_material, require_run, set_run, store
+from kiln.science.validation import VERDICTS, verdict
+from kiln.ui.physics import checklist, verdict_badge
 from kiln.ui.structure_viewer import build_scene, viewer_html
 
 run = require_run()
 
 st.title("Design", anchor=False)
-st.caption("Kiln builds new crystal structures from the best known candidates, relaxes each one, and predicts whether it is stable. "
+st.caption("Kiln builds new crystal structures from the best known candidates, relaxes each one, and runs the physics tests on the most stable. "
            "Everything here is hypothetical until it is made in the lab.")
 
 banned = set(run.spec.exclude_elements or ())
@@ -24,6 +26,7 @@ with bar.popover("Elements", icon=":material/tune:"):
     chosen = st.pills("Elements Kiln may introduce", pool, selection_mode="multi", default=pool)
     n_parents = st.slider("Parent structures", 2, 10, 7)
     n_max = st.slider("Proposals", 6, 40, 26)
+    n_tests = st.slider("Full physics tests", 1, 15, 6, help="Roughly half a minute to two minutes each.")
 go = bar.button("Design new materials", type="primary", icon=":material/auto_awesome:")
 
 if go:
@@ -38,12 +41,12 @@ if go:
             prog.progress(min(max(frac, 0.0), 1.0), text=msg)
 
         try:
-            new_run, report = design_into_run(run, tuple(chosen), n_parents=n_parents, max_total=n_max, progress=progress)
+            new_run, report = design_into_run(run, tuple(chosen), n_parents=n_parents, max_total=n_max, max_tests=n_tests, progress=progress)
         except Exception as error:  # surface, never swallow
             status.update(label="Design failed", state="error")
             st.exception(error)
             st.stop()
-        status.update(label=f"{len(report.designed_uids)} new materials passed the brief", state="complete", expanded=False)
+        status.update(label=f"{len(report.designed_uids)} new materials survived the physics tests", state="complete", expanded=False)
     set_run(new_run)
     store().save_run(new_run, title=f"{(run.spec.objective or run.spec.profile.name)[:70]} + designed", project_id=st.session_state.get("project_id"))
     st.session_state["design_report"] = report
@@ -58,9 +61,9 @@ if not designed:
 if report is not None:
     stats = st.container(horizontal=True, gap="large")
     stats.metric("Structures proposed", report.proposed, border=False)
-    stats.metric("Already known", len(report.rediscovered), border=False, help="Proposals that matched a Materials Project structure: a check that the generator lands on real chemistry.")
+    stats.metric("Already known", len(report.rediscovered), border=False, help="Proposals that matched a known structure: a check that the generator lands on real chemistry.")
     stats.metric("New, tested", report.tested, border=False, help="Relaxed with CHGNet, energies from M3GNet, stability against MP competing phases.")
-    stats.metric("Pass the brief", len(report.designed_uids), border=False)
+    stats.metric("Survived physics tests", len(report.designed_uids), border=False, help="Met the brief, then had no failed or missing physics check.")
 
 
 def ehull(m) -> float:
@@ -79,6 +82,7 @@ for m in designed:
         "from": origin.split(" by ")[0].replace("Designed from ", "").split(" (")[0],
         "swap": origin.split(" by ")[1].split(";")[0] if " by " in origin else "",
         "predicted E_hull": pv.numeric if pv else None,
+        "physics": VERDICTS[verdict(m.checks)],
         "overall rank": run.scorecards[m.uid].rank,
     })
 pick = st.session_state.get("design_pick", 0)
@@ -99,7 +103,7 @@ pv = m.prop("energy_above_hull")
 with left:
     head = st.container(horizontal=True, vertical_alignment="center")
     head.subheader(m.formula, anchor=False)
-    head.badge("New · predicted", icon=":material/auto_awesome:", color="green")
+    verdict_badge(head, m)
     st.caption(str(m.value("design_origin") or ""))
     scene = build_scene(m.structure, supercell=(2, 2, 1) if len(m.structure) <= 16 else (1, 1, 1), palette="kiln")
     st.iframe(viewer_html(scene, style="ball-stick", labels=False, height=470, spin=True), height=474)
@@ -118,7 +122,10 @@ with right:
         open_material(m.uid)
     act.download_button("CIF", str(CifWriter(m.structure)), file_name=f"{m.formula}_{m.source_id}.cif", icon=":material/download:")
 
+with st.expander("Physics checks", icon=":material/verified:", expanded=True):
+    checklist(m)
+
 if report is not None and report.rediscovered:
     with st.expander(f"{len(report.rediscovered)} proposals already exist"):
-        st.caption("These matched a Materials Project structure, so they stay in the known set.")
-        st.dataframe(pd.DataFrame(report.rediscovered, columns=["formula", "Materials Project"]), hide_index=True)
+        st.caption("These matched a known structure, so they stay in the known set.")
+        st.dataframe(pd.DataFrame(report.rediscovered, columns=["formula", "database ID"]), hide_index=True)

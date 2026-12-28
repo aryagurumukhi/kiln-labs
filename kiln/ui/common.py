@@ -49,6 +49,13 @@ def set_run(run: ScreeningRun) -> None:
     remember(run.candidates)
 
 
+def update_run(run: ScreeningRun) -> None:
+    """Replace the active run and its saved copy, keeping title and project."""
+    row = next((r for r in store().runs() if r.id == run.id), None)
+    store().save_run(run, title=row.title if row else "", project_id=row.project_id if row else st.session_state.get("project_id"))
+    set_run(run)
+
+
 def remember(materials: list[Material]) -> None:
     cache = st.session_state.setdefault("material_cache", {})
     for m in materials:
@@ -73,10 +80,10 @@ def open_material(uid: str) -> None:
 def require_run() -> ScreeningRun:
     run = current_run()
     if run is None:
-        st.info("Run a screening workflow in **Discover**, or load a saved run from **Projects**.", icon=":material/info:", title="No active screening run")
+        st.info("Start a new study, or open a saved one.", icon=":material/info:", title="Nothing to show yet")
         c = st.container(horizontal=True)
-        c.page_link("app_pages/discover.py", label="Go to Discover", icon=":material/travel_explore:")
-        c.page_link("app_pages/projects.py", label="Open Projects", icon=":material/folder_open:")
+        c.page_link("app_pages/study.py", label="New study", icon=":material/add_circle:")
+        c.page_link("app_pages/projects.py", label="Saved studies", icon=":material/folder_open:")
         st.stop()
     return run
 

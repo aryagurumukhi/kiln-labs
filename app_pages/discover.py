@@ -21,7 +21,7 @@ EXAMPLES = {
     "Thermoelectric": "Unexplored, tellurium-free thermoelectric materials for mid-temperature waste heat recovery.",
 }
 
-st.title("Discover", anchor=False)
+st.title("Custom screen", anchor=False)
 st.caption("Describe a materials problem. Kiln turns it into an editable screening workflow over real databases and your own candidates.")
 
 # ---------------------------------------------------------------- request
@@ -243,4 +243,4 @@ if run is not None and st.session_state.get("just_ran"):
             st.metric("Score", f"{sc.adjusted_score:.3f}", label_visibility="collapsed")
             st.caption(f"{sc.confidence} confidence · {run.feasibility[m.uid].label}")
     st.page_link("app_pages/analyze.py", label="Open full analysis", icon=":material/leaderboard:")
-    st.caption("Run saved automatically (Projects).")
+    st.caption("Saved automatically in Saved studies.")

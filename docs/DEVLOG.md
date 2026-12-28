@@ -115,3 +115,12 @@ The composition-only hull model is weak (R² 0.56), which matches Bartel et al. 
 - New **Design** page; designed records are `kiln:kd-…`, flagged "New · designed by Kiln · predicted" on the profile and as an origin column in Analyze.
 - First run on the OER brief: 26 proposed, 14 already known, 12 tested, 7 pass; best is Mn5CoO8 (Co on half the Mn²⁺ sites of hausmannite), predicted on the hull. Hypothetical until DFT and synthesis.
 - Walkthrough re-cut around invention (72 s).
+
+## 2026-12-28 · Physics gate and guided studies
+- `kiln/science/lattice.py`: phonon and elastic solvers (phonopy has no wheel for Python 3.15). Phonons agree with ASE's reference implementation to 1e-5 THz on EMT metals.
+- `kiln/science/validation.py`: seven checks; failed or uncomputed checks reject a design. Generated materials are ranked only after the gate.
+- CHGNet is not smooth at very small steps (its angle term has a cusp at 180°): MgO C44 went 33 → 58 → 72 GPa as strain rose from 0.25% to 1%. Steps are therefore 2% strain and 0.06 Å. Moduli still read low (MgO C44 about 80 against 156 GPa measured), so only the sign is judged.
+- An imaginary mode rejects a design only if following it lowers the energy by more than 5 meV/atom; otherwise it goes to review.
+- Generator: half-site orderings are chosen by energy, novelty also covers Alexandria, outages are reported.
+- UI: New study → Results → client report; older pages moved under Advanced. `start.command` launches the app.
+- Fixed `.gitignore`: `data/` also matched the `kiln/data` package, which was therefore never committed.

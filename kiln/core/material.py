@@ -42,6 +42,7 @@ class Material:
     aliases: tuple[str, ...] = ()
     issues: tuple[ValidationIssue, ...] = ()
     tags: tuple[str, ...] = ()
+    checks: tuple[dict, ...] = ()   # physics gate results (kiln.science.validation)
 
     # ---- identity -------------------------------------------------------
     @property
@@ -117,6 +118,7 @@ class Material:
             "aliases": list(self.aliases),
             "issues": [i.to_dict() for i in self.issues],
             "tags": list(self.tags),
+            "checks": list(self.checks),
         }
 
     @classmethod
@@ -136,6 +138,7 @@ class Material:
             aliases=tuple(data.get("aliases", ())),
             issues=tuple(ValidationIssue(**i) for i in data.get("issues", ())),
             tags=tuple(data.get("tags", ())),
+            checks=tuple(data.get("checks", ())),
         )
 
 

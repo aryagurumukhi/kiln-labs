@@ -5,8 +5,8 @@ import streamlit as st
 
 from kiln.ui.common import set_run, store
 
-st.title("Projects", anchor=False)
-st.caption("Saved screening runs, candidate collections and research projects (local SQLite).")
+st.title("Saved studies", anchor=False)
+st.caption("Everything you run is saved here, on this computer.")
 db = store()
 
 with st.form("new_project", border=True):
@@ -31,20 +31,20 @@ st.session_state["project_id"] = active
 runs = db.runs(active)
 st.subheader(f"Runs ({len(runs)})", anchor=False)
 if not runs:
-    st.info("No saved runs yet. Runs from Discover are saved automatically.", icon=":material/info:")
+    st.info("Nothing saved yet. Studies are saved automatically.", icon=":material/info:")
 else:
     df = pd.DataFrame([{"id": r.id, "title": r.title, "application": r.application, "candidates": r.n_candidates, "created": r.created} for r in runs])
     ev = st.dataframe(df, hide_index=True, on_select="rerun", selection_mode="single-row", key="runs_table", alt="Saved screening runs")
     if ev and ev.selection.rows:
         rid = df.iloc[ev.selection.rows[0]]["id"]
         c = st.container(horizontal=True)
-        if c.button("Load run", type="primary", icon=":material/upload:"):
+        if c.button("Open", type="primary", icon=":material/upload:"):
             run = db.load_run(rid)
             if run is None:
                 st.error("Run not found.")
             else:
                 set_run(run)
-                st.switch_page("app_pages/analyze.py")
+                st.switch_page("app_pages/results.py")
         if c.button("Delete run", icon=":material/delete:"):
             db.delete_run(rid)
             st.rerun()

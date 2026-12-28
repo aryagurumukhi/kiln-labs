@@ -1,0 +1,3189 @@
+{
+ "date": "2026-12-28",
+ "models": [
+  "CHGNet-PES-MatPES-PBE-2025.2.10",
+  "M3GNet-Eform-MP-2019.4.1"
+ ],
+ "limits": {
+  "spacing": [
+   0.8,
+   0.65
+  ],
+  "bonding": [
+   0.35,
+   0.8
+  ],
+  "force": [
+   0.05,
+   0.2
+  ],
+  "stress": [
+   0.5,
+   2.0
+  ],
+  "volume_change": [
+   0.15,
+   0.35
+  ],
+  "hull": [
+   0.05,
+   0.1
+  ],
+  "phonon": [
+   -0.3,
+   -Infinity
+  ],
+  "collapse": [
+   0.0,
+   0.005
+  ],
+  "elastic": [
+   1.0,
+   0.0
+  ]
+ },
+ "real": 36,
+ "real_not_rejected": 34,
+ "real_passed": 17,
+ "broken": 13,
+ "broken_rejected": 11,
+ "broken_passed": 0,
+ "rows": [
+  {
+   "kind": "broken",
+   "name": "bcc Ti (only stable above 880 \u00b0C)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Metallic or covalent compound, so ionic charge balance does not apply.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Ti\u2013Ti at 2.82 \u00c5, 88% of what their radii predict.",
+     "value": 0.881,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Metallic or covalent compound, so the ionic bond-valence rule does not apply.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.000 eV/\u00c5 and stress 0.02 GPa; volume changed -0.5% while settling.",
+     "value": 0.0,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "warn",
+     "result": "Distance above the most stable mixture: 0.099 (M3GNet) and 0.068 (CHGNet) eV/atom.",
+     "value": 0.0987,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "fail",
+     "result": "One vibration is unstable (5.3i THz). Letting it run lowers the energy by 32.2 meV/atom: the crystal would distort into another shape. Tested in a 64-atom block.",
+     "value": -5.254,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "fail",
+     "result": "Weakest elastic response is -33 GPa; bulk modulus about 70 GPa, shear about 0 GPa (this model reads low).",
+     "value": -33.35,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 457.2,
+   "verdict": "failed"
+  },
+  {
+   "kind": "broken",
+   "name": "bcc Zr (only stable above 860 \u00b0C)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Metallic or covalent compound, so ionic charge balance does not apply.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Zr\u2013Zr at 3.09 \u00c5, 88% of what their radii predict.",
+     "value": 0.884,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Metallic or covalent compound, so the ionic bond-valence rule does not apply.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.000 eV/\u00c5 and stress 0.06 GPa; volume changed +0.1% while settling.",
+     "value": 0.0,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "pass",
+     "result": "Distance above the most stable mixture: 0.043 (M3GNet) and 0.049 (CHGNet) eV/atom.",
+     "value": 0.0494,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "warn",
+     "result": "One vibration is unstable (0.5i THz). Letting it run lowers the energy by 0.0 meV/atom: a shallow effect, comparable to the model's own noise. Check with DFT. Tested in a 64-atom block.",
+     "value": -0.48,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "fail",
+     "result": "Weakest elastic response is -28 GPa; bulk modulus about 96 GPa, shear about 18 GPa (this model reads low).",
+     "value": -27.55,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 8.1,
+   "verdict": "failed"
+  },
+  {
+   "kind": "real",
+   "name": "MgO (Fm-3m, mp-1265)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Mg +2, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Mg\u2013O at 2.12 \u00c5, 103% of what their radii predict.",
+     "value": 1.026,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Atoms are over- or under-bonded by 0.23 valence units on average.",
+     "value": 0.23,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.000 eV/\u00c5 and stress 0.02 GPa; volume changed +3.9% while settling.",
+     "value": 0.0,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "pass",
+     "result": "Distance above the most stable mixture: 0.035 (M3GNet) and 0.000 (CHGNet) eV/atom.",
+     "value": 0.0348,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 4.00 THz. Tested in a 96-atom block.",
+     "value": 4.004,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 80 GPa; bulk modulus about 138 GPa, shear about 72 GPa (this model reads low).",
+     "value": 79.6,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 4.8,
+   "verdict": "passed"
+  },
+  {
+   "kind": "real",
+   "name": "NaCl (Fm-3m, mp-22862)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Na +1, Cl -1 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Na\u2013Cl at 2.86 \u00c5, 107% of what their radii predict.",
+     "value": 1.066,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Atoms are over- or under-bonded by 0.25 valence units on average.",
+     "value": 0.251,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.000 eV/\u00c5 and stress 0.00 GPa; volume changed +6.8% while settling.",
+     "value": 0.0,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "pass",
+     "result": "Distance above the most stable mixture: 0.015 (M3GNet) and -0.000 (CHGNet) eV/atom.",
+     "value": 0.015,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 1.87 THz. Tested in a 54-atom block.",
+     "value": 1.869,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 8 GPa; bulk modulus about 25 GPa, shear about 10 GPa (this model reads low).",
+     "value": 8.05,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 1.6,
+   "verdict": "passed"
+  },
+  {
+   "kind": "real",
+   "name": "ZnS (F-43m, mp-10695)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Zn +2, S -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Zn\u2013S at 2.36 \u00c5, 104% of what their radii predict.",
+     "value": 1.04,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "warn",
+     "result": "Atoms are over- or under-bonded by 0.36 valence units on average.",
+     "value": 0.355,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.000 eV/\u00c5 and stress 0.00 GPa; volume changed +3.5% while settling.",
+     "value": 0.0,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "pass",
+     "result": "Distance above the most stable mixture: 0.047 (M3GNet) and -0.000 (CHGNet) eV/atom.",
+     "value": 0.0467,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 1.84 THz. Tested in a 54-atom block.",
+     "value": 1.843,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 34 GPa; bulk modulus about 69 GPa, shear about 26 GPa (this model reads low).",
+     "value": 34.1,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 12.9,
+   "verdict": "review"
+  },
+  {
+   "kind": "real",
+   "name": "SiC (F-43m, mp-8062)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Metallic or covalent compound, so ionic charge balance does not apply.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Si\u2013C at 1.90 \u00c5, 101% of what their radii predict.",
+     "value": 1.014,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Metallic or covalent compound, so the ionic bond-valence rule does not apply.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.000 eV/\u00c5 and stress 0.02 GPa; volume changed +1.6% while settling.",
+     "value": 0.0,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "pass",
+     "result": "Distance above the most stable mixture: 0.026 (M3GNet) and -0.000 (CHGNet) eV/atom.",
+     "value": 0.0256,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 5.49 THz. Tested in a 96-atom block.",
+     "value": 5.492,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 171 GPa; bulk modulus about 198 GPa, shear about 131 GPa (this model reads low).",
+     "value": 171.44,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 13.5,
+   "verdict": "passed"
+  },
+  {
+   "kind": "real",
+   "name": "LiF (Fm-3m, mp-1138)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Li +1, F -1 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Li\u2013F at 2.03 \u00c5, 110% of what their radii predict.",
+     "value": 1.096,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Atoms are over- or under-bonded by 0.20 valence units on average.",
+     "value": 0.199,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.000 eV/\u00c5 and stress 0.04 GPa; volume changed -2.1% while settling.",
+     "value": 0.0,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "pass",
+     "result": "Distance above the most stable mixture: 0.000 (M3GNet) and 0.003 (CHGNet) eV/atom.",
+     "value": 0.0033,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 2.91 THz. Tested in a 96-atom block.",
+     "value": 2.908,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 25 GPa; bulk modulus about 68 GPa, shear about 23 GPa (this model reads low).",
+     "value": 25.04,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 12.8,
+   "verdict": "passed"
+  },
+  {
+   "kind": "real",
+   "name": "BaO (Fm-3m, mp-1342)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Ba +2, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Ba\u2013O at 2.79 \u00c5, 101% of what their radii predict.",
+     "value": 1.013,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "warn",
+     "result": "Atoms are over- or under-bonded by 0.68 valence units on average.",
+     "value": 0.683,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.000 eV/\u00c5 and stress 0.00 GPa; volume changed -0.5% while settling.",
+     "value": 0.0,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "pass",
+     "result": "Distance above the most stable mixture: 0.019 (M3GNet) and 0.000 (CHGNet) eV/atom.",
+     "value": 0.0188,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 1.65 THz. Tested in a 54-atom block.",
+     "value": 1.652,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 35 GPa; bulk modulus about 71 GPa, shear about 35 GPa (this model reads low).",
+     "value": 35.06,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 1.7,
+   "verdict": "review"
+  },
+  {
+   "kind": "real",
+   "name": "NiO (Fm-3m, mp-19009)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Ni +2, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Ni\u2013O at 2.10 \u00c5, 111% of what their radii predict.",
+     "value": 1.106,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "warn",
+     "result": "Atoms are over- or under-bonded by 0.65 valence units on average.",
+     "value": 0.652,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.000 eV/\u00c5 and stress 0.03 GPa; volume changed +1.1% while settling.",
+     "value": 0.0,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "warn",
+     "result": "Distance above the most stable mixture: 0.000 (M3GNet) and 0.057 (CHGNet) eV/atom.",
+     "value": 0.0568,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 3.27 THz. Tested in a 96-atom block.",
+     "value": 3.269,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 75 GPa; bulk modulus about 181 GPa, shear about 81 GPa (this model reads low).",
+     "value": 74.89,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 13.6,
+   "verdict": "review"
+  },
+  {
+   "kind": "real",
+   "name": "CoO (Fm-3m, mp-19079)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Co +2, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Co\u2013O at 2.12 \u00c5, 110% of what their radii predict.",
+     "value": 1.105,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "warn",
+     "result": "Atoms are over- or under-bonded by 0.54 valence units on average.",
+     "value": 0.537,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.000 eV/\u00c5 and stress 0.10 GPa; volume changed -0.8% while settling.",
+     "value": 0.0,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "warn",
+     "result": "Distance above the most stable mixture: 0.064 (M3GNet) and 0.352 (CHGNet) eV/atom.",
+     "value": 0.3522,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "warn",
+     "result": "One vibration is unstable (1.9i THz). Letting it run lowers the energy by 0.0 meV/atom: a shallow effect, comparable to the model's own noise. Check with DFT. Tested in a 96-atom block.",
+     "value": -1.875,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "fail",
+     "result": "Weakest elastic response is -36 GPa; bulk modulus about 175 GPa, shear about -3 GPa (this model reads low).",
+     "value": -36.19,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 10.7,
+   "verdict": "failed"
+  },
+  {
+   "kind": "real",
+   "name": "TiN (Fm-3m, mp-492)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Ti +3, N -3 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Ti\u2013Ti at 3.01 \u00c5, 94% of what their radii predict.",
+     "value": 0.94,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Atoms are over- or under-bonded by 0.26 valence units on average.",
+     "value": 0.26,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.000 eV/\u00c5 and stress 0.01 GPa; volume changed +0.7% while settling.",
+     "value": 0.0,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "pass",
+     "result": "Distance above the most stable mixture: 0.005 (M3GNet) and -0.000 (CHGNet) eV/atom.",
+     "value": 0.005,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 2.88 THz. Tested in a 96-atom block.",
+     "value": 2.879,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 107 GPa; bulk modulus about 237 GPa, shear about 122 GPa (this model reads low).",
+     "value": 107.38,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 5.3,
+   "verdict": "passed"
+  },
+  {
+   "kind": "real",
+   "name": "PbTe (Fm-3m, mp-19717)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Metallic or covalent compound, so ionic charge balance does not apply.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Te\u2013Pb at 3.28 \u00c5, 115% of what their radii predict.",
+     "value": 1.154,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Metallic or covalent compound, so the ionic bond-valence rule does not apply.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.000 eV/\u00c5 and stress 0.00 GPa; volume changed +0.5% while settling.",
+     "value": 0.0,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "pass",
+     "result": "Distance above the most stable mixture: 0.000 (M3GNet) and 0.000 (CHGNet) eV/atom.",
+     "value": 0.0,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 0.90 THz. Tested in a 54-atom block.",
+     "value": 0.896,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 10 GPa; bulk modulus about 44 GPa, shear about 13 GPa (this model reads low).",
+     "value": 10.46,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 3.5,
+   "verdict": "passed"
+  },
+  {
+   "kind": "real",
+   "name": "GaAs (F-43m, mp-2534)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Metallic or covalent compound, so ionic charge balance does not apply.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Ga\u2013As at 2.48 \u00c5, 103% of what their radii predict.",
+     "value": 1.03,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Metallic or covalent compound, so the ionic bond-valence rule does not apply.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.000 eV/\u00c5 and stress 0.01 GPa; volume changed -0.8% while settling.",
+     "value": 0.0,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "pass",
+     "result": "Distance above the most stable mixture: 0.042 (M3GNet) and 0.000 (CHGNet) eV/atom.",
+     "value": 0.0423,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 2.10 THz. Tested in a 54-atom block.",
+     "value": 2.096,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 42 GPa; bulk modulus about 67 GPa, shear about 35 GPa (this model reads low).",
+     "value": 42.49,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 4.7,
+   "verdict": "passed"
+  },
+  {
+   "kind": "broken",
+   "name": "MgO in the CsCl structure",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Mg +2, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Mg\u2013Mg at 2.65 \u00c5, 94% of what their radii predict.",
+     "value": 0.941,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "warn",
+     "result": "Atoms are over- or under-bonded by 0.66 valence units on average.",
+     "value": 0.663,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.000 eV/\u00c5 and stress 0.11 GPa; volume changed -0.8% while settling.",
+     "value": 0.0,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "fail",
+     "result": "Distance above the most stable mixture: 0.698 (M3GNet) and 0.726 (CHGNet) eV/atom.",
+     "value": 0.7265,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "warn",
+     "result": "One vibration is unstable (7.9i THz). Letting it run lowers the energy by 0.4 meV/atom: a shallow effect, comparable to the model's own noise. Check with DFT. Tested in a 54-atom block.",
+     "value": -7.889,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "fail",
+     "result": "Weakest elastic response is -57 GPa; bulk modulus about 99 GPa, shear about 69 GPa (this model reads low).",
+     "value": -56.62,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 15.1,
+   "verdict": "failed"
+  },
+  {
+   "kind": "broken",
+   "name": "ZnO in the CsCl structure",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Zn +2, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Zn\u2013Zn at 2.69 \u00c5, 110% of what their radii predict.",
+     "value": 1.102,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "fail",
+     "result": "Atoms are over- or under-bonded by 1.08 valence units on average.",
+     "value": 1.085,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "not_run",
+     "result": "Skipped: an earlier check already failed.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    },
+    {
+     "id": "stability",
+     "status": "not_run",
+     "result": "Skipped: an earlier check already failed.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    },
+    {
+     "id": "vibrations",
+     "status": "not_run",
+     "result": "Skipped: an earlier check already failed.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    },
+    {
+     "id": "mechanics",
+     "status": "not_run",
+     "result": "Skipped: an earlier check already failed.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    }
+   ],
+   "seconds": 0.2,
+   "verdict": "failed"
+  },
+  {
+   "kind": "broken",
+   "name": "SiC in the rock-salt structure",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Metallic or covalent compound, so ionic charge balance does not apply.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Si\u2013C at 2.03 \u00c5, 109% of what their radii predict.",
+     "value": 1.085,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Metallic or covalent compound, so the ionic bond-valence rule does not apply.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.000 eV/\u00c5 and stress 0.00 GPa; volume changed -0.1% while settling.",
+     "value": 0.0,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "fail",
+     "result": "Distance above the most stable mixture: 0.785 (M3GNet) and 0.726 (CHGNet) eV/atom.",
+     "value": 0.7851,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 6.26 THz. Tested in a 96-atom block.",
+     "value": 6.261,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 226 GPa; bulk modulus about 279 GPa, shear about 208 GPa (this model reads low).",
+     "value": 225.54,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 16.8,
+   "verdict": "failed"
+  },
+  {
+   "kind": "broken",
+   "name": "MgO with a crushed cell",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Mg +2, O -2 (common oxidation states).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "fail",
+     "result": "Closest pair is O\u2013Mg at 0.96 \u00c5, 46% of what their radii predict.",
+     "value": 0.463,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "fail",
+     "result": "Atoms are over- or under-bonded by 91.51 valence units on average.",
+     "value": 91.505,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "not_run",
+     "result": "Skipped: an earlier check already failed.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    },
+    {
+     "id": "stability",
+     "status": "not_run",
+     "result": "Skipped: an earlier check already failed.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    },
+    {
+     "id": "vibrations",
+     "status": "not_run",
+     "result": "Skipped: an earlier check already failed.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    },
+    {
+     "id": "mechanics",
+     "status": "not_run",
+     "result": "Skipped: an earlier check already failed.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    }
+   ],
+   "seconds": 15.6,
+   "verdict": "failed"
+  },
+  {
+   "kind": "real",
+   "name": "CaF2 (Fm-3m, mp-2741)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Ca +2, F -1 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Ca\u2013F at 2.38 \u00c5, 102% of what their radii predict.",
+     "value": 1.023,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "warn",
+     "result": "Atoms are over- or under-bonded by 0.35 valence units on average.",
+     "value": 0.352,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.000 eV/\u00c5 and stress 0.00 GPa; volume changed -0.5% while settling.",
+     "value": 0.0,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "pass",
+     "result": "Distance above the most stable mixture: 0.000 (M3GNet) and 0.000 (CHGNet) eV/atom.",
+     "value": 0.0,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 2.74 THz. Tested in a 81-atom block.",
+     "value": 2.742,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 16 GPa; bulk modulus about 64 GPa, shear about 24 GPa (this model reads low).",
+     "value": 15.87,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 2.0,
+   "verdict": "review"
+  },
+  {
+   "kind": "broken",
+   "name": "cubic ZrO2 (only stable above 2300 \u00b0C)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: O -2, Zr +4 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is O\u2013Zr at 2.22 \u00c5, 105% of what their radii predict.",
+     "value": 1.046,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "warn",
+     "result": "Atoms are over- or under-bonded by 0.43 valence units on average.",
+     "value": 0.427,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.000 eV/\u00c5 and stress 0.11 GPa; volume changed -0.0% while settling.",
+     "value": 0.0,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "warn",
+     "result": "Distance above the most stable mixture: 0.054 (M3GNet) and 0.042 (CHGNet) eV/atom.",
+     "value": 0.0544,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 3.31 THz. Tested in a 81-atom block.",
+     "value": 3.308,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 55 GPa; bulk modulus about 231 GPa, shear about 91 GPa (this model reads low).",
+     "value": 55.0,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 3.6,
+   "verdict": "review"
+  },
+  {
+   "kind": "broken",
+   "name": "Na2Cl (charges do not cancel)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "fail",
+     "result": "No combination of known oxidation states cancels to zero.",
+     "value": null,
+     "unit": "",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Na\u2013Na at 3.35 \u00c5, 101% of what their radii predict.",
+     "value": 1.009,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "not_run",
+     "result": "Needs oxidation states, which could not be assigned.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    },
+    {
+     "id": "equilibrium",
+     "status": "not_run",
+     "result": "Skipped: an earlier check already failed.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    },
+    {
+     "id": "stability",
+     "status": "not_run",
+     "result": "Skipped: an earlier check already failed.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    },
+    {
+     "id": "vibrations",
+     "status": "not_run",
+     "result": "Skipped: an earlier check already failed.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    },
+    {
+     "id": "mechanics",
+     "status": "not_run",
+     "result": "Skipped: an earlier check already failed.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    }
+   ],
+   "seconds": 0.3,
+   "verdict": "failed"
+  },
+  {
+   "kind": "real",
+   "name": "ZnO (P6_3mc, mp-2133)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Zn +2, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Zn\u2013O at 2.01 \u00c5, 107% of what their radii predict.",
+     "value": 1.067,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "warn",
+     "result": "Atoms are over- or under-bonded by 0.69 valence units on average.",
+     "value": 0.691,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.009 eV/\u00c5 and stress 0.08 GPa; volume changed +5.0% while settling.",
+     "value": 0.0086,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "warn",
+     "result": "Distance above the most stable mixture: 0.060 (M3GNet) and -0.000 (CHGNet) eV/atom.",
+     "value": 0.0599,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 1.98 THz. Tested in a 72-atom block.",
+     "value": 1.979,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 32 GPa; bulk modulus about 122 GPa, shear about 37 GPa (this model reads low).",
+     "value": 31.6,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 4.7,
+   "verdict": "review"
+  },
+  {
+   "kind": "real",
+   "name": "GaN (P6_3mc, mp-804)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Ga +3, N -3 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Ga\u2013N at 1.97 \u00c5, 102% of what their radii predict.",
+     "value": 1.02,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Atoms are over- or under-bonded by 0.31 valence units on average.",
+     "value": 0.308,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.001 eV/\u00c5 and stress 0.01 GPa; volume changed +3.2% while settling.",
+     "value": 0.0009,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "warn",
+     "result": "Distance above the most stable mixture: 0.074 (M3GNet) and 0.000 (CHGNet) eV/atom.",
+     "value": 0.0739,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 2.90 THz. Tested in a 72-atom block.",
+     "value": 2.896,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 74 GPa; bulk modulus about 157 GPa, shear about 83 GPa (this model reads low).",
+     "value": 73.92,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 3.9,
+   "verdict": "review"
+  },
+  {
+   "kind": "real",
+   "name": "LiCoO2 (R-3m, mp-22526)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Li +1, Co +3, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is O\u2013Co at 1.93 \u00c5, 101% of what their radii predict.",
+     "value": 1.007,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Atoms are over- or under-bonded by 0.24 valence units on average.",
+     "value": 0.241,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.009 eV/\u00c5 and stress 0.16 GPa; volume changed +3.3% while settling.",
+     "value": 0.0095,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "pass",
+     "result": "Distance above the most stable mixture: 0.000 (M3GNet) and 0.000 (CHGNet) eV/atom.",
+     "value": 0.0,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 1.79 THz. Tested in a 108-atom block.",
+     "value": 1.786,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 56 GPa; bulk modulus about 153 GPa, shear about 81 GPa (this model reads low).",
+     "value": 55.91,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 65.0,
+   "verdict": "passed"
+  },
+  {
+   "kind": "real",
+   "name": "CuO (C2/c, mp-704645)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Cu +2, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is O\u2013Cu at 1.95 \u00c5, 99% of what their radii predict.",
+     "value": 0.987,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "fail",
+     "result": "Atoms are over- or under-bonded by 1.16 valence units on average.",
+     "value": 1.161,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "not_run",
+     "result": "Skipped: an earlier check already failed.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    },
+    {
+     "id": "stability",
+     "status": "not_run",
+     "result": "Skipped: an earlier check already failed.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    },
+    {
+     "id": "vibrations",
+     "status": "not_run",
+     "result": "Skipped: an earlier check already failed.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    },
+    {
+     "id": "mechanics",
+     "status": "not_run",
+     "result": "Skipped: an earlier check already failed.",
+     "value": null,
+     "unit": "",
+     "limit": ""
+    }
+   ],
+   "seconds": 2.8,
+   "verdict": "failed"
+  },
+  {
+   "kind": "real",
+   "name": "BaTiO3 (R3m, mp-5020)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Ba +2, Ti +4, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Ba\u2013Ti at 3.45 \u00c5, 92% of what their radii predict.",
+     "value": 0.919,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "warn",
+     "result": "Atoms are over- or under-bonded by 0.36 valence units on average.",
+     "value": 0.358,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.009 eV/\u00c5 and stress 0.11 GPa; volume changed +1.4% while settling.",
+     "value": 0.0094,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "pass",
+     "result": "Distance above the most stable mixture: 0.014 (M3GNet) and 0.000 (CHGNet) eV/atom.",
+     "value": 0.0141,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 2.10 THz. Tested in a 40-atom block.",
+     "value": 2.1,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 4 GPa; bulk modulus about 86 GPa, shear about 27 GPa (this model reads low).",
+     "value": 4.16,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 43.5,
+   "verdict": "review"
+  },
+  {
+   "kind": "broken",
+   "name": "cubic BaTiO3 (ferroelectric above 0 K)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Ba +2, Ti +4, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Ba\u2013Ti at 3.48 \u00c5, 93% of what their radii predict.",
+     "value": 0.928,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "warn",
+     "result": "Atoms are over- or under-bonded by 0.40 valence units on average.",
+     "value": 0.404,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.000 eV/\u00c5 and stress 0.02 GPa; volume changed -0.7% while settling.",
+     "value": 0.0,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "warn",
+     "result": "Distance above the most stable mixture: 0.054 (M3GNet) and 0.007 (CHGNet) eV/atom.",
+     "value": 0.0538,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "warn",
+     "result": "One vibration is unstable (5.3i THz). Letting it run lowers the energy by 4.9 meV/atom: a shallow effect, comparable to the model's own noise. Check with DFT. Tested in a 40-atom block.",
+     "value": -5.259,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 76 GPa; bulk modulus about 151 GPa, shear about 67 GPa (this model reads low).",
+     "value": 76.44,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 23.3,
+   "verdict": "review"
+  },
+  {
+   "kind": "broken",
+   "name": "cubic PbTiO3 (ferroelectric)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Pb +2, Ti +4, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is O\u2013Ti at 1.98 \u00c5, 99% of what their radii predict.",
+     "value": 0.99,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "warn",
+     "result": "Atoms are over- or under-bonded by 0.55 valence units on average.",
+     "value": 0.545,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.000 eV/\u00c5 and stress 0.10 GPa; volume changed +0.0% while settling.",
+     "value": 0.0,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "warn",
+     "result": "Distance above the most stable mixture: 0.096 (M3GNet) and 0.027 (CHGNet) eV/atom.",
+     "value": 0.0957,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "fail",
+     "result": "One vibration is unstable (6.5i THz). Letting it run lowers the energy by 14.1 meV/atom: the crystal would distort into another shape. Tested in a 40-atom block.",
+     "value": -6.491,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 43 GPa; bulk modulus about 151 GPa, shear about 44 GPa (this model reads low).",
+     "value": 43.29,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 25.3,
+   "verdict": "failed"
+  },
+  {
+   "kind": "broken",
+   "name": "cubic CaTiO3 (tilts to Pnma)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Ca +2, Ti +4, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Ti\u2013O at 1.94 \u00c5, 97% of what their radii predict.",
+     "value": 0.969,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "warn",
+     "result": "Atoms are over- or under-bonded by 0.52 valence units on average.",
+     "value": 0.523,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.000 eV/\u00c5 and stress 0.00 GPa; volume changed -0.2% while settling.",
+     "value": 0.0,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "warn",
+     "result": "Distance above the most stable mixture: 0.130 (M3GNet) and 0.050 (CHGNet) eV/atom. The two models disagree.",
+     "value": 0.1301,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "fail",
+     "result": "One vibration is unstable (5.2i THz). Letting it run lowers the energy by 10.1 meV/atom: the crystal would distort into another shape. Tested in a 90-atom block.",
+     "value": -5.184,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 41 GPa; bulk modulus about 150 GPa, shear about 48 GPa (this model reads low).",
+     "value": 41.44,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 42.6,
+   "verdict": "failed"
+  },
+  {
+   "kind": "broken",
+   "name": "cubic KNbO3 (ferroelectric)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: K +1, Nb +5, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Nb\u2013O at 2.03 \u00c5, 99% of what their radii predict.",
+     "value": 0.994,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "warn",
+     "result": "Atoms are over- or under-bonded by 0.35 valence units on average.",
+     "value": 0.354,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.000 eV/\u00c5 and stress 0.00 GPa; volume changed -0.2% while settling.",
+     "value": 0.0,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "warn",
+     "result": "Distance above the most stable mixture: 0.063 (M3GNet) and 0.009 (CHGNet) eV/atom.",
+     "value": 0.0628,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "fail",
+     "result": "One vibration is unstable (5.3i THz). Letting it run lowers the energy by 6.2 meV/atom: the crystal would distort into another shape. Tested in a 40-atom block.",
+     "value": -5.318,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 49 GPa; bulk modulus about 140 GPa, shear about 63 GPa (this model reads low).",
+     "value": 48.82,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 22.0,
+   "verdict": "failed"
+  },
+  {
+   "kind": "broken",
+   "name": "cubic NaNbO3 (tilts)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Na +1, Nb +5, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Nb\u2013O at 2.00 \u00c5, 98% of what their radii predict.",
+     "value": 0.982,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "warn",
+     "result": "Atoms are over- or under-bonded by 0.36 valence units on average.",
+     "value": 0.361,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.000 eV/\u00c5 and stress 0.01 GPa; volume changed +2.2% while settling.",
+     "value": 0.0,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "pass",
+     "result": "Distance above the most stable mixture: 0.049 (M3GNet) and 0.023 (CHGNet) eV/atom.",
+     "value": 0.0494,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "fail",
+     "result": "One vibration is unstable (5.3i THz). Letting it run lowers the energy by 11.2 meV/atom: the crystal would distort into another shape. Tested in a 40-atom block.",
+     "value": -5.288,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 34 GPa; bulk modulus about 150 GPa, shear about 50 GPa (this model reads low).",
+     "value": 33.72,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 26.8,
+   "verdict": "failed"
+  },
+  {
+   "kind": "real",
+   "name": "TiO2 (P4_2/mnm, mp-2657)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: O -2, Ti +4 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Ti\u2013Ti at 2.96 \u00c5, 93% of what their radii predict.",
+     "value": 0.926,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Atoms are over- or under-bonded by 0.29 valence units on average.",
+     "value": 0.292,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.003 eV/\u00c5 and stress 0.05 GPa; volume changed +2.8% while settling.",
+     "value": 0.003,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "warn",
+     "result": "Distance above the most stable mixture: 0.107 (M3GNet) and 0.022 (CHGNet) eV/atom. The two models disagree.",
+     "value": 0.1069,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "warn",
+     "result": "One vibration is unstable (2.1i THz). Letting it run lowers the energy by 0.1 meV/atom: a shallow effect, comparable to the model's own noise. Check with DFT. Tested in a 72-atom block.",
+     "value": -2.143,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 70 GPa; bulk modulus about 181 GPa, shear about 72 GPa (this model reads low).",
+     "value": 69.64,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 19.8,
+   "verdict": "review"
+  },
+  {
+   "kind": "real",
+   "name": "TiO2 (I4_1/amd, mp-390)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Ti +4, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Ti\u2013Ti at 3.09 \u00c5, 97% of what their radii predict.",
+     "value": 0.966,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Atoms are over- or under-bonded by 0.24 valence units on average.",
+     "value": 0.238,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.002 eV/\u00c5 and stress 0.03 GPa; volume changed +2.6% while settling.",
+     "value": 0.0019,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "warn",
+     "result": "Distance above the most stable mixture: 0.073 (M3GNet) and 0.000 (CHGNet) eV/atom.",
+     "value": 0.0729,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 1.45 THz. Tested in a 108-atom block.",
+     "value": 1.451,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 10 GPa; bulk modulus about 143 GPa, shear about 19 GPa (this model reads low).",
+     "value": 10.02,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 52.1,
+   "verdict": "review"
+  },
+  {
+   "kind": "real",
+   "name": "SnO2 (P4_2/mnm, mp-856)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Sn +4, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Sn\u2013O at 2.09 \u00c5, 102% of what their radii predict.",
+     "value": 1.02,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Atoms are over- or under-bonded by 0.06 valence units on average.",
+     "value": 0.06,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.005 eV/\u00c5 and stress 0.02 GPa; volume changed +3.8% while settling.",
+     "value": 0.0049,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "warn",
+     "result": "Distance above the most stable mixture: 0.076 (M3GNet) and 0.000 (CHGNet) eV/atom.",
+     "value": 0.0758,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 1.66 THz. Tested in a 72-atom block.",
+     "value": 1.664,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 38 GPa; bulk modulus about 146 GPa, shear about 43 GPa (this model reads low).",
+     "value": 38.34,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 14.5,
+   "verdict": "review"
+  },
+  {
+   "kind": "real",
+   "name": "Cu2O (Pn-3m, mp-361)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Cu +1, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Cu\u2013O at 1.87 \u00c5, 94% of what their radii predict.",
+     "value": 0.943,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "warn",
+     "result": "Atoms are over- or under-bonded by 0.62 valence units on average.",
+     "value": 0.624,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.000 eV/\u00c5 and stress 0.00 GPa; volume changed +4.7% while settling.",
+     "value": 0.0,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "warn",
+     "result": "Distance above the most stable mixture: 0.057 (M3GNet) and 0.001 (CHGNet) eV/atom.",
+     "value": 0.0568,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 1.85 THz. Tested in a 48-atom block.",
+     "value": 1.845,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 18 GPa; bulk modulus about 116 GPa, shear about 15 GPa (this model reads low).",
+     "value": 17.59,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 7.8,
+   "verdict": "review"
+  },
+  {
+   "kind": "real",
+   "name": "MgF2 (P4_2/mnm, mp-1249)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Mg +2, F -1 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is F\u2013Mg at 2.01 \u00c5, 102% of what their radii predict.",
+     "value": 1.015,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Atoms are over- or under-bonded by 0.13 valence units on average.",
+     "value": 0.13,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.010 eV/\u00c5 and stress 0.04 GPa; volume changed +4.5% while settling.",
+     "value": 0.0096,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "pass",
+     "result": "Distance above the most stable mixture: 0.008 (M3GNet) and -0.000 (CHGNet) eV/atom.",
+     "value": 0.0077,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 2.59 THz. Tested in a 72-atom block.",
+     "value": 2.592,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 27 GPa; bulk modulus about 92 GPa, shear about 35 GPa (this model reads low).",
+     "value": 26.64,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 12.8,
+   "verdict": "passed"
+  },
+  {
+   "kind": "real",
+   "name": "Al2O3 (R-3c, mp-1143)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Al +3, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Al\u2013O at 1.87 \u00c5, 100% of what their radii predict.",
+     "value": 1.0,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Atoms are over- or under-bonded by 0.07 valence units on average.",
+     "value": 0.072,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.008 eV/\u00c5 and stress 0.17 GPa; volume changed +0.2% while settling.",
+     "value": 0.0084,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "warn",
+     "result": "Distance above the most stable mixture: 0.055 (M3GNet) and 0.000 (CHGNet) eV/atom.",
+     "value": 0.0553,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 5.27 THz. Tested in a 80-atom block.",
+     "value": 5.274,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 91 GPa; bulk modulus about 215 GPa, shear about 106 GPa (this model reads low).",
+     "value": 91.17,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 22.4,
+   "verdict": "review"
+  },
+  {
+   "kind": "real",
+   "name": "Cr2O3 (R-3c, mp-19399)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Cr +3, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Cr\u2013Cr at 2.73 \u00c5, 98% of what their radii predict.",
+     "value": 0.982,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "warn",
+     "result": "Atoms are over- or under-bonded by 0.39 valence units on average.",
+     "value": 0.394,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.008 eV/\u00c5 and stress 0.09 GPa; volume changed +1.8% while settling.",
+     "value": 0.0077,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "warn",
+     "result": "Distance above the most stable mixture: 0.058 (M3GNet) and 0.000 (CHGNet) eV/atom.",
+     "value": 0.0578,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 3.49 THz. Tested in a 80-atom block.",
+     "value": 3.486,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 61 GPa; bulk modulus about 235 GPa, shear about 70 GPa (this model reads low).",
+     "value": 60.77,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 28.5,
+   "verdict": "review"
+  },
+  {
+   "kind": "real",
+   "name": "Fe2O3 (R-3c, mp-19770)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Fe +3, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Fe\u2013O at 1.89 \u00c5, 96% of what their radii predict.",
+     "value": 0.956,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Atoms are over- or under-bonded by 0.23 valence units on average.",
+     "value": 0.233,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.005 eV/\u00c5 and stress 0.03 GPa; volume changed -14.1% while settling.",
+     "value": 0.0048,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "warn",
+     "result": "Distance above the most stable mixture: 1.051 (M3GNet) and 0.000 (CHGNet) eV/atom. The two models disagree.",
+     "value": 1.051,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "warn",
+     "result": "One vibration is unstable (3.2i THz). Letting it run lowers the energy by 0.0 meV/atom: a shallow effect, comparable to the model's own noise. Check with DFT. Tested in a 80-atom block.",
+     "value": -3.153,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 96 GPa; bulk modulus about 201 GPa, shear about 103 GPa (this model reads low).",
+     "value": 96.21,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 47.1,
+   "verdict": "review"
+  },
+  {
+   "kind": "real",
+   "name": "MgTiO3 (R-3, mp-3771)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Mg +2, Ti +4, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Ti\u2013Ti at 3.01 \u00c5, 94% of what their radii predict.",
+     "value": 0.94,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Atoms are over- or under-bonded by 0.27 valence units on average.",
+     "value": 0.269,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.009 eV/\u00c5 and stress 0.08 GPa; volume changed +2.7% while settling.",
+     "value": 0.0095,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "pass",
+     "result": "Distance above the most stable mixture: 0.039 (M3GNet) and -0.000 (CHGNet) eV/atom.",
+     "value": 0.039,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 2.75 THz. Tested in a 80-atom block.",
+     "value": 2.754,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 33 GPa; bulk modulus about 117 GPa, shear about 44 GPa (this model reads low).",
+     "value": 33.15,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 85.1,
+   "verdict": "passed"
+  },
+  {
+   "kind": "real",
+   "name": "CaCO3 (R-3c, mp-3953)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Ca +2, C +4, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is O\u2013C at 1.30 \u00c5, 92% of what their radii predict.",
+     "value": 0.915,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Atoms are over- or under-bonded by 0.14 valence units on average.",
+     "value": 0.136,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.000 eV/\u00c5 and stress 0.05 GPa; volume changed +3.8% while settling.",
+     "value": 0.0001,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "pass",
+     "result": "Distance above the most stable mixture: 0.038 (M3GNet) and -0.004 (CHGNet) eV/atom.",
+     "value": 0.0379,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 1.74 THz. Tested in a 80-atom block.",
+     "value": 1.744,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 13 GPa; bulk modulus about 47 GPa, shear about 16 GPa (this model reads low).",
+     "value": 13.41,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 33.7,
+   "verdict": "passed"
+  },
+  {
+   "kind": "real",
+   "name": "ZrO2 (P2_1/c, mp-2858)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Zr +4, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Zr\u2013Zr at 3.35 \u00c5, 96% of what their radii predict.",
+     "value": 0.958,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Atoms are over- or under-bonded by 0.34 valence units on average.",
+     "value": 0.338,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.008 eV/\u00c5 and stress 0.13 GPa; volume changed +1.9% while settling.",
+     "value": 0.0077,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "pass",
+     "result": "Distance above the most stable mixture: 0.040 (M3GNet) and -0.000 (CHGNet) eV/atom.",
+     "value": 0.0404,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 2.37 THz. Tested in a 96-atom block.",
+     "value": 2.367,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 44 GPa; bulk modulus about 165 GPa, shear about 56 GPa (this model reads low).",
+     "value": 44.16,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 41.8,
+   "verdict": "passed"
+  },
+  {
+   "kind": "real",
+   "name": "ZnAl2O4 (Fd-3m, mp-2908)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Al +3, Zn +2, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Al\u2013O at 1.93 \u00c5, 103% of what their radii predict.",
+     "value": 1.032,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Atoms are over- or under-bonded by 0.26 valence units on average.",
+     "value": 0.261,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.004 eV/\u00c5 and stress 0.04 GPa; volume changed +3.5% while settling.",
+     "value": 0.0045,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "pass",
+     "result": "Distance above the most stable mixture: 0.034 (M3GNet) and 0.000 (CHGNet) eV/atom.",
+     "value": 0.0343,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 2.46 THz. Tested in a 112-atom block.",
+     "value": 2.458,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 69 GPa; bulk modulus about 178 GPa, shear about 54 GPa (this model reads low).",
+     "value": 69.01,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 19.1,
+   "verdict": "passed"
+  },
+  {
+   "kind": "real",
+   "name": "LiMn2O4 (Fd-3m, mp-22584)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Li +1, Mn +3.5, O -2 (common oxidation states).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Mn\u2013O at 1.94 \u00c5, 95% of what their radii predict.",
+     "value": 0.949,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Atoms are over- or under-bonded by 0.15 valence units on average.",
+     "value": 0.153,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.003 eV/\u00c5 and stress 0.04 GPa; volume changed +3.3% while settling.",
+     "value": 0.0031,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "pass",
+     "result": "Distance above the most stable mixture: 0.000 (M3GNet) and -0.044 (CHGNet) eV/atom.",
+     "value": 0.0,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 2.07 THz. Tested in a 112-atom block.",
+     "value": 2.066,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 30 GPa; bulk modulus about 87 GPa, shear about 26 GPa (this model reads low).",
+     "value": 30.35,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 84.4,
+   "verdict": "passed"
+  },
+  {
+   "kind": "real",
+   "name": "V2O5 (Pmmn, mp-25279)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: V +5, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is V\u2013O at 1.60 \u00c5, 83% of what their radii predict.",
+     "value": 0.825,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Atoms are over- or under-bonded by 0.33 valence units on average.",
+     "value": 0.329,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "warn",
+     "result": "Largest leftover force 0.086 eV/\u00c5 and stress 1.48 GPa; volume changed +7.0% while settling.",
+     "value": 0.0864,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "warn",
+     "result": "Distance above the most stable mixture: 0.071 (M3GNet) and 0.027 (CHGNet) eV/atom.",
+     "value": 0.0712,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "warn",
+     "result": "One vibration is unstable (7.4i THz). Letting it run lowers the energy by 0.8 meV/atom: a shallow effect, comparable to the model's own noise. Check with DFT. Tested in a 84-atom block.",
+     "value": -7.403,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 16 GPa; bulk modulus about 56 GPa, shear about 20 GPa (this model reads low).",
+     "value": 15.69,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 59.8,
+   "verdict": "review"
+  },
+  {
+   "kind": "real",
+   "name": "LiFePO4 (Pnma, mp-19017)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Li +1, Fe +2, P +5, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is P\u2013O at 1.54 \u00c5, 89% of what their radii predict.",
+     "value": 0.887,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Atoms are over- or under-bonded by 0.28 valence units on average.",
+     "value": 0.28,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.008 eV/\u00c5 and stress 0.03 GPa; volume changed +3.7% while settling.",
+     "value": 0.0084,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "pass",
+     "result": "Distance above the most stable mixture: 0.012 (M3GNet) and 0.027 (CHGNet) eV/atom.",
+     "value": 0.0265,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 1.35 THz. Tested in a 112-atom block.",
+     "value": 1.346,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 14 GPa; bulk modulus about 72 GPa, shear about 21 GPa (this model reads low).",
+     "value": 13.76,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 110.8,
+   "verdict": "passed"
+  },
+  {
+   "kind": "real",
+   "name": "CaTiO3 (Pnma, mp-4019)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Ca +2, Ti +4, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Ca\u2013Ti at 3.17 \u00c5, 94% of what their radii predict.",
+     "value": 0.943,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Atoms are over- or under-bonded by 0.35 valence units on average.",
+     "value": 0.348,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.005 eV/\u00c5 and stress 0.11 GPa; volume changed +2.1% while settling.",
+     "value": 0.0048,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "pass",
+     "result": "Distance above the most stable mixture: 0.036 (M3GNet) and 0.000 (CHGNet) eV/atom.",
+     "value": 0.0361,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "warn",
+     "result": "One vibration is unstable (3.1i THz). Letting it run lowers the energy by 0.4 meV/atom: a shallow effect, comparable to the model's own noise. Check with DFT. Tested in a 80-atom block.",
+     "value": -3.14,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 59 GPa; bulk modulus about 142 GPa, shear about 59 GPa (this model reads low).",
+     "value": 58.92,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 180.7,
+   "verdict": "review"
+  },
+  {
+   "kind": "real",
+   "name": "Co3O4 (Fd-3m, mp-18748)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Co +2/+3, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Co\u2013O at 1.93 \u00c5, 100% of what their radii predict.",
+     "value": 1.004,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Atoms are over- or under-bonded by 0.21 valence units on average.",
+     "value": 0.212,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.003 eV/\u00c5 and stress 0.01 GPa; volume changed +1.9% while settling.",
+     "value": 0.003,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "pass",
+     "result": "Distance above the most stable mixture: 0.000 (M3GNet) and 0.000 (CHGNet) eV/atom.",
+     "value": 0.0,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 2.43 THz. Tested in a 112-atom block.",
+     "value": 2.426,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 64 GPa; bulk modulus about 206 GPa, shear about 53 GPa (this model reads low).",
+     "value": 63.88,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 1932.5,
+   "verdict": "passed"
+  },
+  {
+   "kind": "real",
+   "name": "MgAl2O4 (Fd-3m, mp-3536)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Mg +2, Al +3, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Mg\u2013O at 1.96 \u00c5, 95% of what their radii predict.",
+     "value": 0.949,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "pass",
+     "result": "Atoms are over- or under-bonded by 0.14 valence units on average.",
+     "value": 0.142,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.001 eV/\u00c5 and stress 0.15 GPa; volume changed +3.7% while settling.",
+     "value": 0.0009,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "pass",
+     "result": "Distance above the most stable mixture: 0.046 (M3GNet) and -0.000 (CHGNet) eV/atom.",
+     "value": 0.0459,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 2.94 THz. Tested in a 112-atom block.",
+     "value": 2.936,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 49 GPa; bulk modulus about 146 GPa, shear about 48 GPa (this model reads low).",
+     "value": 48.78,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 147.3,
+   "verdict": "passed"
+  },
+  {
+   "kind": "real",
+   "name": "Mn3O4 (I4_1/amd, mp-18759)",
+   "checks": [
+    {
+     "id": "charge",
+     "status": "pass",
+     "result": "Charges sum to +0: Mn +2/+3, O -2 (bond-valence analysis).",
+     "value": 0.0,
+     "unit": "e",
+     "limit": "total charge = 0"
+    },
+    {
+     "id": "spacing",
+     "status": "pass",
+     "result": "Closest pair is Mn\u2013O at 1.95 \u00c5, 95% of what their radii predict.",
+     "value": 0.951,
+     "unit": "",
+     "limit": "\u2265 80% of the radii sum"
+    },
+    {
+     "id": "bonding",
+     "status": "warn",
+     "result": "Atoms are over- or under-bonded by 0.44 valence units on average.",
+     "value": 0.44,
+     "unit": "v.u.",
+     "limit": "\u2264 0.35 v.u."
+    },
+    {
+     "id": "equilibrium",
+     "status": "pass",
+     "result": "Largest leftover force 0.005 eV/\u00c5 and stress 0.06 GPa; volume changed +3.9% while settling.",
+     "value": 0.0055,
+     "unit": "eV/\u00c5",
+     "limit": "\u2264 0.05 eV/\u00c5, \u2264 0.5 GPa, \u2264 15% volume"
+    },
+    {
+     "id": "stability",
+     "status": "pass",
+     "result": "Distance above the most stable mixture: 0.032 (M3GNet) and -0.000 (CHGNet) eV/atom.",
+     "value": 0.0317,
+     "unit": "eV/atom",
+     "limit": "\u2264 0.05 eV/atom from both models"
+    },
+    {
+     "id": "vibrations",
+     "status": "pass",
+     "result": "Every vibration is stable; the softest is 1.65 THz. Tested in a 112-atom block.",
+     "value": 1.645,
+     "unit": "THz",
+     "limit": "no imaginary vibration that lowers the energy by over 5 meV/atom"
+    },
+    {
+     "id": "mechanics",
+     "status": "pass",
+     "result": "Weakest elastic response is 14 GPa; bulk modulus about 107 GPa, shear about 24 GPa (this model reads low).",
+     "value": 13.71,
+     "unit": "GPa",
+     "limit": "all elastic eigenvalues > 0"
+    }
+   ],
+   "seconds": 2034.4,
+   "verdict": "review"
+  }
+ ]
+}

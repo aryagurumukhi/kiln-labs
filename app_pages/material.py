@@ -74,7 +74,7 @@ for name, unit in (("energy_above_hull", "eV/atom"), ("band_gap", "eV"), ("cost_
     stats.metric(property_label(name), "—" if pv is None or pv.numeric is None else f"{pv.numeric:.3g} {unit}", border=False,
                  help=None if pv is None else f"{pv.kind.label} · {pv.provenance.source}")
 
-tab = st.segmented_control("Section", ["Structure", "Properties", "Feasibility", "Similar", "Literature", "Predict"], default="Structure", label_visibility="collapsed", key="mat_tab")
+tab = st.segmented_control("Section", ["Structure", "Physics", "Properties", "Feasibility", "Similar", "Literature", "Predict"], default="Structure", label_visibility="collapsed", key="mat_tab")
 
 if tab == "Structure":
     s = m.structure
@@ -114,6 +114,24 @@ if tab == "Structure":
             fig.update_layout(height=240, xaxis_title="2θ (°, Cu Kα)", yaxis_title="Intensity", margin={"l": 10, "r": 10, "t": 10, "b": 10})
             st.plotly_chart(fig, key="xrd", alt="Simulated XRD pattern")
             st.download_button("Download CIF", str(CifWriter(s, symprec=0.1)), f"{m.formula}_{m.source_id}.cif", icon=":material/download:")
+
+elif tab == "Physics":
+    from dataclasses import replace
+
+    from kiln.ui.common import update_run
+    from kiln.ui.physics import checklist, run_tests, verdict_badge
+
+    if m.structure is None:
+        st.info("No crystal structure is available, so the physics tests cannot run.", icon=":material/info:")
+    else:
+        verdict_badge(st, m)
+        checklist(m)
+        if st.button("Run physics tests" if not m.checks else "Run again", icon=":material/science:", disabled=len(m.structure) > 60, help="Up to 60 atoms per cell. Takes roughly half a minute to two minutes."):
+            tested = run_tests(m)
+            remember([tested])
+            if in_run:
+                update_run(replace(run, candidates=[tested if c.uid == m.uid else c for c in run.candidates]))
+            st.rerun()
 
 elif tab == "Properties":
     rows = evidence_rows(m)
