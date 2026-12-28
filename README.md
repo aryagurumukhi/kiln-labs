@@ -24,11 +24,13 @@ python -m kiln.ml.embeddings                  # composition embedding space for 
 python -m kiln.ml.structure_model calibrate   # empirical error card for pretrained M3GNet
 ```
 
-Run the app:
+Run the app: double-click `start.command` in Finder, or
 
 ```bash
 streamlit run app.py
 ```
+
+Type a goal under **New study**, press **Run study**, then download the client report from **Results**.
 
 Headless (for generative pipelines):
 
@@ -56,16 +58,38 @@ Keys can go in `.env` or `.streamlit/secrets.toml`; both are git-ignored.
 
 ---
 
+## Physics gate
+
+`kiln/science/validation.py` tests every generated material. A failed or uncomputed check keeps it out of the ranking.
+
+| Check | Test |
+|---|---|
+| Charge balance | Oxidation states sum to zero (ionic compounds) |
+| Atom spacing | Shortest contact against ionic or covalent radii |
+| Chemical bonding | Global instability index from bond-valence sums |
+| Forces at rest | Residual force, stress and volume change after a tight relaxation |
+| Energy stability | Distance above the convex hull from two models (M3GNet and CHGNet), candidate and rivals on the same model |
+| Vibrational stability | Symmetry-reduced finite-displacement phonons at supercell-commensurate wave vectors; imaginary modes are followed to see whether the crystal gains energy by distorting |
+| Mechanical stability | Relaxed-ion elastic tensor is positive definite |
+
+Measure it with `python scripts/benchmark/physics_gate.py`, then `--merge`. Results are stored in `models/physics_gate/benchmark.json` and shown in the app. On 2026-12-28, 34 of 36 real compounds were not rejected (17 with no flags; CoO and CuO were wrongly rejected), and none of 13 unstable structures passed (11 rejected, 2 sent to review).
+
+No software can guarantee a material obeys all of physics. The gate uses ML potentials, not DFT, and does not cover magnetism, finite temperature, defects or synthesis.
+
+---
+
 ## What it does
 
 | Workspace | Capabilities |
 |---|---|
-| **Discover** | Natural-language objective → editable screening spec (application profile, element rules, operating pH and potential, weighted criteria, seed chemical systems). Requirements that can't be evaluated are listed explicitly. Supports uploads of CIF, POSCAR, extended XYZ, ZIP or formula CSV. |
+| **New study** | One goal, one button: screens known materials, designs new ones, runs the physics gate. |
+| **Results** | New materials with their seven physics checks, 3D structure, CIF download, ruled-out designs with reasons, and a self-contained client report (HTML, prints to PDF). |
+| **Custom screen** | Natural-language objective → editable screening spec (application profile, element rules, operating pH and potential, weighted criteria, seed chemical systems). Requirements that can't be evaluated are listed explicitly. Supports uploads of CIF, POSCAR, extended XYZ, ZIP or formula CSV. |
 | **Analyze** | Ranked table with per-criterion desirabilities, 5–95% score intervals, P(top-k), weight robustness, Pareto fronts, live re-weighting, radar and table comparison, pipeline audit (stages, rejections, data-quality flags), CSV, JSON and Markdown export. |
 | **Material profile** | Interactive 3Dmol.js crystal viewer built from the record's lattice and fractional coordinates (supercells, bonds, periodic images, atom inspection), lattice and Wyckoff tables, CrystalNN coordination, simulated XRD, CIF download, evidence tables grouped by evidence kind, feasibility ledger, constrained similar-material search, literature, on-demand M3GNet and CHGNet. |
 | **Intelligence** | Model cards with held-out metrics and calibration plots, a global composition-space map with run overlay, an embedding map with clusters, next-experiment batch planning, and similarity search. |
 | **Research assistant** | Claude tool-use agent restricted to Kiln data, literature and similarity tools; rule-based fallback otherwise. |
-| **Projects** | SQLite persistence of runs, projects and candidate collections; the last run auto-restores. |
+| **Saved studies** | SQLite persistence of runs, projects and candidate collections; the last run auto-restores. |
 
 ### Application profiles
 

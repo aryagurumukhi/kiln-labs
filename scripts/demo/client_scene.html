@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Client scene</title>
+<style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// A CAD-style hydrogen production site (the client), drawn in the Kiln explainer's
+// language: matte white parts, black outlines, greens for the working equipment.
+// window.renderAt(t) draws the frame for t in [0, 1] (a slow camera drift).
+(() => {
+const W = 1920, H = 1080, canvas = document.getElementById("c");
+const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+r.setPixelRatio(1); r.setSize(W, H, false);
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+scene.add(new THREE.AmbientLight(0xffffff, .62));
+const sun = new THREE.DirectionalLight(0xffffff, .62); sun.position.set(14, 22, 10); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20 }); scene.add(sun);
+const C = { shell: 0xeceeec, shell2: 0xd7dbd8, dark: 0x2b2e2c, metal: 0xb8bdba, g1: 0x2f7d55, g2: 0x7fb896, g3: 0xcfe3d5 };
+const LINE = new THREE.LineBasicMaterial({ color: 0x1d1d1d });
+function solid(geo, color, o = {}) {
+  const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color, flatShading: true }));
+  if (o.edges !== false) m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, o.angle || 25), LINE));
+  m.castShadow = true; m.receiveShadow = true; return m;
+}
+const box = (w, h, d) => { const g = new THREE.BoxGeometry(w, h, d); g.translate(0, h / 2, 0); return g; };
+const site = new THREE.Group(); scene.add(site);
+// ground pad with a shadow-catching plane
+const pad = solid(box(30, .3, 18), C.shell); site.add(pad);
+const shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.ShadowMaterial({ opacity: .12 }));
+shadowPlane.rotation.x = -Math.PI / 2; shadowPlane.position.y = .31; shadowPlane.receiveShadow = true; site.add(shadowPlane);
+// electrolyser containers (the client's production units)
+for (let k = 0; k < 3; k++) {
+  const g = new THREE.Group(); g.position.set(-9 + k * 4.2, .3, -3.5); site.add(g);
+  g.add(solid(box(3.4, 2.6, 6.2), C.shell));
+  for (let i = 0; i < 9; i++) { const rib = solid(box(3.46, 2.5, .08), C.shell2, { edges: false }); rib.position.set(0, .05, -2.8 + i * .7); g.add(rib); }
+  const door = solid(box(.06, 1.8, 1.2), C.g1); door.position.set(1.72, .2, 2.2); g.add(door);
+  const vent = solid(box(1.6, .5, 1.4), C.metal); vent.position.set(0, 2.6, -1.6); g.add(vent);
+  const sign = solid(box(.05, .5, 1.6), C.g2); sign.position.set(1.72, 1.6, -.6); g.add(sign);
+}
+// hydrogen storage tanks (horizontal capsules on saddles)
+for (let k = 0; k < 2; k++) {
+  const g = new THREE.Group(); g.position.set(5.5, .3, -4.8 + k * 3.2); site.add(g);
+  const body = solid(new THREE.CylinderGeometry(1.1, 1.1, 6.2, 24).rotateZ(Math.PI / 2), C.shell, { angle: 40 }); body.position.y = 1.6; g.add(body);
+  for (const s of [-1, 1]) { const cap = solid(new THREE.SphereGeometry(1.1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2).rotateZ(-s * Math.PI / 2), C.shell, { angle: 40 }); cap.position.set(s * 3.1, 1.6, 0); g.add(cap);
+    const saddle = solid(box(.4, 1.0, 1.6), C.metal); saddle.position.set(s * 2.0, 0, 0); g.add(saddle); }
+  const band = solid(new THREE.CylinderGeometry(1.13, 1.13, .35, 24).rotateZ(Math.PI / 2), C.g1, { angle: 40 }); band.position.set(0, 1.6, 0); g.add(band);
+}
+// pipe rack linking the electrolysers to the tanks
+const pipeMat = (pts, rad, col) => { const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))); const m = solid(new THREE.TubeGeometry(curve, 60, rad, 10, false), col, { edges: false }); site.add(m); };
+pipeMat([[-9, 3.1, -.2], [-9, 3.6, .6], [0, 3.6, .6], [3.0, 3.6, .6], [3.0, 2.2, -1.6]], .14, C.g2);
+pipeMat([[-4.8, 3.1, -.2], [-4.8, 3.3, .9], [3.4, 3.3, .9], [3.4, 2.2, 1.4]], .12, C.metal);
+for (let x = -9; x <= 3; x += 3) { const post = solid(box(.16, 3.6, .16), C.dark); post.position.set(x, .3, .75); site.add(post); }
+// solar field feeding the electrolysers
+for (let row = 0; row < 3; row++) for (let k = 0; k < 6; k++) {
+  const g = new THREE.Group(); g.position.set(-11 + k * 2.6, .3, 4.0 + row * 1.9); site.add(g);
+  const leg = solid(box(.12, .7, .12), C.metal); g.add(leg);
+  const panel = solid(box(2.3, .06, 1.3), C.g1, { angle: 30 }); panel.position.y = .8; panel.rotation.x = -.42; g.add(panel);
+  const grid = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.PlaneGeometry(2.2, 1.2, 4, 2)), new THREE.LineBasicMaterial({ color: 0x7fb896 }));
+  grid.rotation.x = -Math.PI / 2 - .42; grid.position.y = .86; g.add(grid);
+}
+// small control building with a rooftop sign strip
+const ctrl = new THREE.Group(); ctrl.position.set(10.5, .3, 4.5); site.add(ctrl);
+ctrl.add(solid(box(4.2, 2.4, 3.6), C.shell));
+const win = solid(box(.05, .8, 2.4), C.g3); win.position.set(-2.12, 1.1, 0); ctrl.add(win);
+const roof = solid(box(4.5, .2, 3.9), C.shell2); roof.position.y = 2.4; ctrl.add(roof);
+const strip = solid(box(.05, .35, 2.8), C.g1); strip.position.set(-2.12, 1.95, 0); ctrl.add(strip);
+// wind turbine on the edge of the site
+const wt = new THREE.Group(); wt.position.set(12.5, .3, -5.5); site.add(wt);
+wt.add(solid(new THREE.CylinderGeometry(.18, .32, 10, 12).translate(0, 5, 0), C.shell, { angle: 40 }));
+const hub = solid(box(.9, .7, .7), C.shell); hub.position.set(0, 9.8, 0); wt.add(hub);
+const rotor = new THREE.Group(); rotor.position.set(-.55, 10.15, 0); wt.add(rotor);
+for (let k = 0; k < 3; k++) { const b = solid(box(.12, 4.6, .45), C.shell, { angle: 40 }); b.geometry.translate(0, .1, 0); b.rotation.x = k * 2 * Math.PI / 3; rotor.add(b); }
+
+const cam = new THREE.PerspectiveCamera(26, W / H, .1, 300);
+window.renderAt = (t) => {
+  const a = -.62 + t * .22;
+  cam.position.set(Math.sin(a) * 60, 26 - t * 2, Math.cos(a) * 60);
+  cam.lookAt(1.5, 3.2, 0);
+  rotor.rotation.x = t * 2.4;
+  r.render(scene, cam);
+  return true;
+};
+window.renderAt(0);
+window.ready = true;
+})();
+</script>
+</body>
+</html>

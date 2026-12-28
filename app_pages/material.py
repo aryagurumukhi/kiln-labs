@@ -49,92 +49,89 @@ m = calculated_properties(m)
 run = current_run()
 in_run = run is not None and run.material(m.uid) is not None
 
-st.title(m.formula, anchor=False)
-meta = st.container(horizontal=True)
-meta.markdown(f"`{m.uid}`")
-if m.spacegroup_symbol:
-    meta.markdown(f":gray-badge[{m.spacegroup_symbol} (#{m.spacegroup_number})]")
-if m.crystal_system:
-    meta.markdown(f":gray-badge[{m.crystal_system}]")
-if m.experimental_refs:
-    meta.markdown(f":green-badge[:material/verified: {len(m.experimental_refs)} ICSD match{'es' if len(m.experimental_refs) > 1 else ''}]")
+head = st.container(horizontal=True, vertical_alignment="bottom")
+head.title(m.formula, anchor=False)
+tags = [m.spacegroup_symbol, m.crystal_system, f"{len(m.experimental_refs)} ICSD matches" if m.experimental_refs else None]
+head.caption(" · ".join(t for t in [m.source_id, *tags] if t))
+if m.source == "kiln":
+    head.badge("New · designed by Kiln · predicted", icon=":material/auto_awesome:", color="green")
+    st.caption(str(m.value("design_origin") or ""))
 if m.source_url:
-    meta.link_button("Source record", m.source_url, icon=":material/open_in_new:")
+    head.link_button("Source", m.source_url, icon=":material/open_in_new:", type="tertiary")
 for issue in m.issues:
     if issue.severity == "error":
         st.error(issue.message, icon=":material/error:")
-    elif issue.severity == "warning":
-        st.warning(issue.message, icon=":material/warning:")
 
-if in_run:
-    sc = run.scorecards[m.uid]
-    with st.container(border=True):
-        k = st.columns(5)
-        k[0].metric("Rank", f"{sc.rank} / {len(run.candidates)}")
-        k[1].metric("Score", f"{sc.adjusted_score:.3f}")
-        k[2].metric("Coverage", f"{sc.coverage:.0%}")
-        k[3].metric(f"P(top {run.spec.top_k})", "—" if sc.p_top_k is None else f"{sc.p_top_k:.2f}")
-        k[4].metric("Confidence", sc.confidence)
-
-key_props = ["formation_energy_per_atom", "energy_above_hull", "band_gap", "density", "pourbaix_decomposition", "cost_per_kg"]
-cols = st.columns(len(key_props))
 from kiln.core.provenance import property_label
 
-for col, name in zip(cols, key_props):
+stats = st.container(horizontal=True, gap="large")
+if in_run:
+    sc = run.scorecards[m.uid]
+    stats.metric("Rank", f"{sc.rank} of {len(run.candidates)}", border=False)
+    stats.metric("Score", f"{sc.adjusted_score:.2f}", border=False)
+for name, unit in (("energy_above_hull", "eV/atom"), ("band_gap", "eV"), ("cost_per_kg", "USD/kg")):
     pv = m.prop(name)
-    with col.container(border=True, height="stretch"):
-        st.caption(property_label(name))
-        st.markdown(f"**{fmt_value(pv)}**" if pv else ":gray[Not available]")
-        if pv:
-            st.markdown(evidence_badge(pv.kind))
+    stats.metric(property_label(name), "—" if pv is None or pv.numeric is None else f"{pv.numeric:.3g} {unit}", border=False,
+                 help=None if pv is None else f"{pv.kind.label} · {pv.provenance.source}")
 
-tab = st.segmented_control("Section", ["Structure", "Properties", "Feasibility", "Similar", "Literature", "Predict"], default="Structure", label_visibility="collapsed", key="mat_tab")
+tab = st.segmented_control("Section", ["Structure", "Physics", "Properties", "Feasibility", "Similar", "Literature", "Predict"], default="Structure", label_visibility="collapsed", key="mat_tab")
 
 if tab == "Structure":
     s = m.structure
     if s is None:
-        st.info("No crystal structure is available for this record (formula-only candidate or database without structures). Structure-based analysis is unavailable.", icon=":material/info:")
+        st.info("No crystal structure is available for this record, so structure-based analysis is unavailable.", icon=":material/info:")
     else:
-        left, right = st.columns([3, 1])
-        with right:
-            style = st.segmented_control("Style", ["ball-stick", "spacefill", "stick"], default="ball-stick")
-            n = st.select_slider("Supercell", ["1×1×1", "2×1×1", "2×2×1", "2×2×2", "3×3×3"], value="1×1×1")
-            sc_tuple = tuple(int(x) for x in n.split("×"))
-            show_bonds = st.toggle("Bonds", True, help="Drawn where d ≤ 1.15 × (r_cov,i + r_cov,j).")
+        bar = st.container(horizontal=True, vertical_alignment="center")
+        style = bar.segmented_control("Style", ["ball-stick", "spacefill", "stick"], default="ball-stick", label_visibility="collapsed")
+        n = bar.segmented_control("Supercell", ["1×1×1", "2×2×1", "2×2×2"], default="1×1×1", label_visibility="collapsed") or "1×1×1"
+        with bar.popover("View", icon=":material/tune:"):
+            pal = st.segmented_control("Atom colours", ["Kiln greens", "Standard"], default="Kiln greens")
+            show_bonds = st.toggle("Bonds", True)
             show_cell = st.toggle("Unit cell", True)
-            images = st.toggle("Boundary images", True, help="Atoms on cell faces repeated on the opposite face (translucent).")
+            images = st.toggle("Periodic images", True, help="Atoms on cell faces repeated on the opposite face (translucent).")
             labels = st.toggle("Labels", False)
             spin = st.toggle("Spin", False)
+        sc_tuple = tuple(int(x) for x in n.split("×"))
         n_atoms = len(s) * sc_tuple[0] * sc_tuple[1] * sc_tuple[2]
-        with left:
-            if n_atoms > 4000:
-                st.warning(f"{n_atoms} atoms is too many to render interactively; choose a smaller supercell.", icon=":material/warning:")
-            else:
-                scene = build_scene(s, sc_tuple, show_bonds=show_bonds, show_cell=show_cell, boundary_images=images)
-                st.iframe(viewer_html(scene, style=style or "ball-stick", labels=labels, spin=spin, height=540), height=550)
-                st.caption(f"Rendered from the record's lattice and fractional coordinates: {len(s)} sites per cell, {len([a for a in scene['atoms'] if not a['image']])} atoms drawn + {len([a for a in scene['atoms'] if a['image']])} periodic images, {len(scene['bonds'])} bonds. Click an atom to inspect it.")
-        sym = symmetry_summary(s)
-        a, b = st.columns(2)
-        with a.container(border=True):
-            st.markdown("###### Lattice (Kiln symmetry analysis, spglib)")
+        if n_atoms > 4000:
+            st.warning(f"{n_atoms} atoms is too many to render interactively; choose a smaller supercell.", icon=":material/warning:")
+        else:
+            scene = build_scene(s, sc_tuple, show_bonds=show_bonds, show_cell=show_cell, boundary_images=images, palette="kiln" if pal == "Kiln greens" else "jmol")
+            st.iframe(viewer_html(scene, style=style or "ball-stick", labels=labels, spin=spin, height=600), height=604)
+            st.caption(" · ".join(sorted({a["elem"] for a in scene["atoms"]})) + "  —  drag to rotate, click an atom to inspect it")
+        with st.expander("Crystallography and simulated XRD"):
+            sym = symmetry_summary(s)
             st.dataframe(pd.DataFrame([{"a (Å)": sym["a"], "b (Å)": sym["b"], "c (Å)": sym["c"], "α": sym["alpha"], "β": sym["beta"], "γ": sym["gamma"], "V (Å³)": sym["volume"]}]).round(4), hide_index=True, alt="Lattice parameters")
             st.caption(f"Space group {sym['space_group']} (#{sym['number']}), point group {sym['point_group']}, {sym['crystal_system']}; {sym['nsites']} sites; ρ = {sym['density']:.3f} g/cm³.")
-            st.download_button("Download CIF", str(CifWriter(s, symprec=0.1)), f"{m.formula}_{m.source_id}.cif", icon=":material/download:")
-        with b.container(border=True):
-            st.markdown("###### Symmetry-unique sites & coordination")
             sites = unique_sites(s)
             st.dataframe(pd.DataFrame([{
                 "site": si.element, "Wyckoff": si.wyckoff, "mult.": si.multiplicity, "frac": ", ".join(f"{x:.4f}" for x in si.frac_coords),
                 "CN": si.coordination, "neighbours": ", ".join(f"{e} {d:.3f}" for e, d in si.neighbors[:6]),
             } for si in sites]), hide_index=True, alt="Unique sites and coordination environments")
-            st.caption(f"Coordination: {sites[0].method if sites else ''}.")
-        with st.container(border=True):
-            st.markdown("###### Simulated powder XRD (Cu Kα) — for comparison with measured patterns")
             pat = xrd_pattern(s)
-            fig = go.Figure(go.Bar(x=pat.x, y=pat.y, width=0.25, marker_color="#D9703F",
+            fig = go.Figure(go.Bar(x=pat.x, y=pat.y, width=0.25, marker_color="#2F7D55",
                                    hovertext=[", ".join(f"({''.join(str(i) for i in h['hkl'])})" for h in hk) for hk in pat.hkls], hovertemplate="2θ %{x:.2f}°<br>I %{y:.1f}<br>%{hovertext}<extra></extra>"))
-            fig.update_layout(height=260, xaxis_title="2θ (°)", yaxis_title="Intensity (norm.)", margin={"l": 10, "r": 10, "t": 10, "b": 10})
+            fig.update_layout(height=240, xaxis_title="2θ (°, Cu Kα)", yaxis_title="Intensity", margin={"l": 10, "r": 10, "t": 10, "b": 10})
             st.plotly_chart(fig, key="xrd", alt="Simulated XRD pattern")
+            st.download_button("Download CIF", str(CifWriter(s, symprec=0.1)), f"{m.formula}_{m.source_id}.cif", icon=":material/download:")
+
+elif tab == "Physics":
+    from dataclasses import replace
+
+    from kiln.ui.common import update_run
+    from kiln.ui.physics import checklist, run_tests, verdict_badge
+
+    if m.structure is None:
+        st.info("No crystal structure is available, so the physics tests cannot run.", icon=":material/info:")
+    else:
+        verdict_badge(st, m)
+        checklist(m)
+        if st.button("Run physics tests" if not m.checks else "Run again", icon=":material/science:", disabled=len(m.structure) > 60, help="Up to 60 atoms per cell. Takes roughly half a minute to two minutes."):
+            tested = run_tests(m)
+            remember([tested])
+            if in_run:
+                update_run(replace(run, candidates=[tested if c.uid == m.uid else c for c in run.candidates]))
+            st.rerun()
 
 elif tab == "Properties":
     rows = evidence_rows(m)

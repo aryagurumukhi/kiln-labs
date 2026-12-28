@@ -21,7 +21,7 @@ EXAMPLES = {
     "Thermoelectric": "Unexplored, tellurium-free thermoelectric materials for mid-temperature waste heat recovery.",
 }
 
-st.title("Discover", anchor=False)
+st.title("Custom screen", anchor=False)
 st.caption("Describe a materials problem. Kiln turns it into an editable screening workflow over real databases and your own candidates.")
 
 # ---------------------------------------------------------------- request
@@ -32,7 +32,10 @@ with st.container(border=True):
         st.session_state["_last_example"] = picked
     objective = st.text_area("Research objective", key="objective", height=96, placeholder="e.g. Find stable, earth-abundant OER catalysts for alkaline electrolysis…")
     row = st.container(horizontal=True, vertical_alignment="center")
-    if row.button("Interpret request", type="primary", icon=":material/auto_awesome:", disabled=not (objective or "").strip()):
+    if row.button("Interpret request", type="primary", icon=":material/auto_awesome:"):
+        if not (objective or "").strip():
+            st.warning("Describe the materials problem first, or pick an example above.", icon=":material/edit:")
+            st.stop()
         spec, warnings = parse_request(objective)
         st.session_state["spec"] = spec
         st.session_state["spec_warnings"] = warnings
@@ -79,8 +82,7 @@ with right.container(border=True):
         st.caption("All stated requirements map onto available criteria.")
 
 # ---------------------------------------------------------------- spec editor
-st.subheader("Screening workflow", anchor=False)
-with st.container(border=True):
+with st.expander("Adjust the screen", icon=":material/tune:", expanded=False):
     c1, c2, c3 = st.columns([2, 2, 1])
     app_ids = list(PROFILES)
     new_app = c1.selectbox("Application profile", app_ids, index=app_ids.index(spec.application), format_func=lambda i: f"{PROFILES[i].domain} · {PROFILES[i].name}")
@@ -157,8 +159,7 @@ with st.container(border=True):
         relax_n = s2.number_input("Relax uploaded structures with CHGNet (max)", 0, 200, int(spec.relax_uploads), help="~1–5 s per structure on CPU.")
 
 # ---------------------------------------------------------------- uploads
-with st.container(border=True):
-    st.markdown("##### :material/upload_file: Your candidates (optional)")
+with st.expander("Add your own candidates", icon=":material/upload_file:", expanded=False):
     st.caption("Upload generated candidates as CIF, POSCAR, extended XYZ, ZIP archives, or a CSV with a `formula` column. They get ML-predicted properties (labelled as predictions) and are screened alongside database records.")
     files = st.file_uploader("Candidate files", type=["cif", "vasp", "poscar", "xyz", "extxyz", "zip", "csv"], accept_multiple_files=True, label_visibility="collapsed")
     uploads = None
@@ -242,4 +243,4 @@ if run is not None and st.session_state.get("just_ran"):
             st.metric("Score", f"{sc.adjusted_score:.3f}", label_visibility="collapsed")
             st.caption(f"{sc.confidence} confidence · {run.feasibility[m.uid].label}")
     st.page_link("app_pages/analyze.py", label="Open full analysis", icon=":material/leaderboard:")
-    st.caption("Run saved automatically (Projects).")
+    st.caption("Saved automatically in Saved studies.")

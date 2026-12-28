@@ -33,8 +33,8 @@ if view == "Models":
                 k[3].metric("90% interval coverage", f"{met['conformal_coverage']['0.9']:.1%}")
                 k[4].metric("Spread–error ρ", f"{met['spread_error_spearman']:.2f}", help="Spearman correlation of ensemble spread with absolute error (>0: uncertainty is informative).")
                 cov = met["conformal_coverage"]
-                fig = go.Figure([go.Scatter(x=[0, 1], y=[0, 1], mode="lines", line={"dash": "dot", "color": "#8A949E"}, name="ideal"),
-                                 go.Scatter(x=[float(k_) for k_ in cov], y=list(cov.values()), mode="lines+markers", name="empirical", line={"color": "#D9703F"})])
+                fig = go.Figure([go.Scatter(x=[0, 1], y=[0, 1], mode="lines", line={"dash": "dot", "color": "#9AA79F"}, name="ideal"),
+                                 go.Scatter(x=[float(k_) for k_ in cov], y=list(cov.values()), mode="lines+markers", name="empirical", line={"color": "#2F7D55"})])
                 fig.update_layout(height=220, xaxis_title="Nominal coverage", yaxis_title="Empirical (test)", margin={"l": 10, "r": 10, "t": 10, "b": 10}, showlegend=False, xaxis={"range": [0.4, 1]}, yaxis={"range": [0.4, 1]})
                 st.plotly_chart(fig, key=f"cov_{target}", alt="Interval calibration curve")
             else:
@@ -44,8 +44,8 @@ if view == "Models":
                 k[2].metric("Brier", f"{met['brier']:.3f}")
                 k[3].metric("Test positive rate", f"{met['positive_rate_test']:.1%}")
                 rel = pd.DataFrame(met["reliability"])
-                fig = go.Figure([go.Scatter(x=[0, 1], y=[0, 1], mode="lines", line={"dash": "dot", "color": "#8A949E"}),
-                                 go.Scatter(x=rel["mean_pred"], y=rel["observed"], mode="lines+markers", line={"color": "#D9703F"}, text=rel["n"], hovertemplate="pred %{x:.2f} → obs %{y:.2f} (n=%{text})<extra></extra>")])
+                fig = go.Figure([go.Scatter(x=[0, 1], y=[0, 1], mode="lines", line={"dash": "dot", "color": "#9AA79F"}),
+                                 go.Scatter(x=rel["mean_pred"], y=rel["observed"], mode="lines+markers", line={"color": "#2F7D55"}, text=rel["n"], hovertemplate="pred %{x:.2f} → obs %{y:.2f} (n=%{text})<extra></extra>")])
                 fig.update_layout(height=220, xaxis_title="Predicted probability", yaxis_title="Observed frequency", margin={"l": 10, "r": 10, "t": 10, "b": 10}, showlegend=False)
                 st.plotly_chart(fig, key=f"rel_{target}", alt="Reliability diagram")
             st.caption(f"**Limitations:** {card['limitations']}")
@@ -86,7 +86,7 @@ elif view == "Discovery map":
         if run is not None:
             xy = space_xy([m.composition for m in run.candidates])
             sc = np.array([run.scorecards[m.uid].adjusted_score for m in run.candidates])
-            fig.add_trace(go.Scattergl(x=xy[:, 0], y=xy[:, 1], mode="markers", name="This run", marker={"size": 9, "color": sc, "colorscale": [[0, "#3E3A35"], [1, "#D9703F"]], "line": {"width": 1, "color": "#E6E4DF"}},
+            fig.add_trace(go.Scattergl(x=xy[:, 0], y=xy[:, 1], mode="markers", name="This run", marker={"size": 9, "color": sc, "colorscale": [[0, "#C9D8CE"], [1, "#2F7D55"]], "line": {"width": 1, "color": "#17241C"}},
                                        text=[f"{m.formula} · {m.uid} · score {s:.2f}" for m, s in zip(run.candidates, sc)], hovertemplate="%{text}<extra></extra>"))
         fig.update_layout(height=620, xaxis_title="PC1 (composition)", yaxis_title="PC2", margin={"l": 10, "r": 10, "t": 10, "b": 10}, legend={"orientation": "h"})
         st.plotly_chart(fig, key="globalmap", alt="Map of materials composition space")

@@ -2,29 +2,32 @@
 maxUploadSize = 200
 
 [theme]
-base = "dark"
-primaryColor = "#D9703F"
-backgroundColor = "#0E1114"
-secondaryBackgroundColor = "#161B20"
-textColor = "#E6E4DF"
-linkColor = "#F0A27A"
-borderColor = "#262D34"
-codeBackgroundColor = "#13171B"
-codeTextColor = "#E6C9A8"
-font = "'IBM Plex Sans':https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
-headingFont = "'IBM Plex Sans':https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600&display=swap"
-codeFont = "'IBM Plex Mono':https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"
+base = "light"
+primaryColor = "#2F7D55"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F7F4"
+textColor = "#17241C"
+linkColor = "#2F7D55"
+borderColor = "#DCE6DF"
+codeBackgroundColor = "#F3F7F4"
+codeTextColor = "#1F5A3B"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
 baseFontSize = 14
-baseRadius = "0.375rem"
+baseRadius = "0.5rem"
 showWidgetBorder = true
-dataframeHeaderBackgroundColor = "#161B20"
-dataframeBorderColor = "#262D34"
-blueColor = "#7C9CBF"
-greenColor = "#6DB38A"
-violetColor = "#9D8DF1"
-orangeColor = "#D9703F"
-yellowColor = "#C9A227"
-redColor = "#D9534F"
-grayColor = "#8A949E"
-chartCategoricalColors = ["#D9703F", "#7C9CBF", "#6DB38A", "#9D8DF1", "#C9A227", "#4FB3A9", "#D66E9A", "#8A949E"]
-chartSequentialColors = ["#1C2328", "#2A2F33", "#3E3A35", "#5A4535", "#7A5035", "#9A5A36", "#B76238", "#D9703F", "#E8925F", "#F3B489"]
+dataframeHeaderBackgroundColor = "#F3F7F4"
+dataframeBorderColor = "#DCE6DF"
+greenColor = "#2F7D55"
+blueColor = "#5B7F95"
+violetColor = "#6E6BB8"
+orangeColor = "#B8862E"
+yellowColor = "#B8962E"
+redColor = "#C0392B"
+grayColor = "#7A867E"
+chartCategoricalColors = ["#2F7D55", "#7FB896", "#5B7F95", "#B8C9BE", "#1F5A3B", "#9AA79F", "#4E9C6F", "#C9D8CE"]
+chartSequentialColors = ["#F1F7F3", "#DCEDE2", "#C2DFCC", "#A5CFB4", "#86BE9B", "#68AC82", "#4E9A6C", "#3A8659", "#2A6F48", "#1C5637"]
+
+[theme.sidebar]
+backgroundColor = "#F6F9F7"

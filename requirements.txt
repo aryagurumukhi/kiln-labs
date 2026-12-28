@@ -26,3 +26,7 @@ anthropic>=0.60
 # Development
 pytest>=8
 python-dotenv>=1.0
+
+# Demo video tooling (optional; scripts/demo)
+playwright>=1.40
+imageio-ffmpeg>=0.5

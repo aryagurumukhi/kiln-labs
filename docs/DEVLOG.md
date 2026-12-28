@@ -93,3 +93,34 @@ The composition-only hull model is weak (R² 0.56), which matches Bartel et al. 
 4. **FastAPI service and job queue** for 10k–100k-candidate batch screening from generative models.
 5. **Closed-loop active learning:** ingest experimental outcomes into project data, then update a GP/ensemble surrogate over Kiln scores.
 6. **HSE/GW-corrected band gaps** via an experimental-gap model (Zhuo et al. 2018 data).
+
+## 2026-12-19 · Light theme, demo video, explainer
+
+- **Light white/green theme** for the app (`.streamlit/config.toml`, Inter + JetBrains Mono); hard-coded dark/orange colours in Analyze, Intelligence, Material profile and the 3D viewer replaced with greens.
+- **3D viewer palette option**: "Kiln" greens (metals dark, anions light) by default, standard CPK colours one click away.
+- **Bug fixes found while recording the demo**:
+  - *Interpret request* was disabled until Streamlit committed the text box on blur, so the first click after typing was swallowed. The button is now always enabled and asks for a description if the box is empty.
+  - The Discover page is the default page, so Streamlit serves it at `/`; `/discover` shows "Page not found". Links inside the app were unaffected; the demo recorder uses `/`.
+- **Walkthrough video tooling** (`scripts/demo/`): `record.py` drives the live app with Playwright and the local Chrome to capture frames of each step; `compose.py` adds macOS `say` narration, code panels rendered from the real source files and chapter UI, and encodes a 1080p MP4 (imageio-ffmpeg). `docs/demo/index.html` is the player page. The rendered MP4 lives in `data/demo/` (git-ignored).
+- **Explainer** (`docs/explainer/index.html`) reworked into a software data-flow board with a "Detail A" SrTiO₃ perovskite (mp-5229) close-up.
+- **Walkthrough v2**: no narration. `record.py` now drives a tracked pointer (moves, clicks, typing, drags); `compose.py` draws a macOS-style cursor, click ripples and a cursor-following auto-zoom, with short title cards in the pitch-deck style (green→cream gradient, serif + tight grotesk, real wordmark in `assets/kiln-wordmark.png`, now also the app's sidebar logo via `st.logo`).
+
+## 2026-12-19 · Walkthrough v3 and Schrödinger-style viewer
+- Structure viewer rebuilt on three.js: PBR spheres, soft contact shadows, studio lighting, controls tucked into a View popover; crystallography moved to an expander.
+- Material page header cut to one metrics row; Analyze shows 8 core ranking columns (rest behind "Show every criterion", filters in a popover); Discover workflow editor and uploads collapsed.
+- Walkthrough: CAD-style client scene with the brief (`scripts/demo/client_scene.html`), original synthesised ambient score with click ticks (`scripts/demo/music.py`), one-family Helvetica Neue cards, 62 s total.
+
+## 2026-12-19 · Generative design step
+- `kiln/design/`: proposes new crystals from a run's leaders by charge-preserving cation substitution (Hautier et al. 2011 substitution probabilities), matches every proposal against Materials Project (matches are reported as rediscoveries), then tests the rest with the engine's own CHGNet relaxation, M3GNet energy, model-consistent hull, feasibility, gates and scoring.
+- New **Design** page; designed records are `kiln:kd-…`, flagged "New · designed by Kiln · predicted" on the profile and as an origin column in Analyze.
+- First run on the OER brief: 26 proposed, 14 already known, 12 tested, 7 pass; best is Mn5CoO8 (Co on half the Mn²⁺ sites of hausmannite), predicted on the hull. Hypothetical until DFT and synthesis.
+- Walkthrough re-cut around invention (72 s).
+
+## 2026-12-28 · Physics gate and guided studies
+- `kiln/science/lattice.py`: phonon and elastic solvers (phonopy has no wheel for Python 3.15). Phonons agree with ASE's reference implementation to 1e-5 THz on EMT metals.
+- `kiln/science/validation.py`: seven checks; failed or uncomputed checks reject a design. Generated materials are ranked only after the gate.
+- CHGNet is not smooth at very small steps (its angle term has a cusp at 180°): MgO C44 went 33 → 58 → 72 GPa as strain rose from 0.25% to 1%. Steps are therefore 2% strain and 0.06 Å. Moduli still read low (MgO C44 about 80 against 156 GPa measured), so only the sign is judged.
+- An imaginary mode rejects a design only if following it lowers the energy by more than 5 meV/atom; otherwise it goes to review.
+- Generator: half-site orderings are chosen by energy, novelty also covers Alexandria, outages are reported.
+- UI: New study → Results → client report; older pages moved under Advanced. `start.command` launches the app.
+- Fixed `.gitignore`: `data/` also matched the `kiln/data` package, which was therefore never committed.
